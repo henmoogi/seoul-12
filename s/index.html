@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta name="format-detection" content="telephone=no,date=no"><title>서울 열두 달 2027, 이달의 이야기</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:#1b2b43;font:18px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+header{background:var(--c,#2f4f73);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 20px 26px}
+header>*,main,footer{max-width:640px;margin-inline:auto}
+header p{margin:0;font-size:16px}h1{font-size:44px;line-height:1.15;margin:2px 0 6px}
+main{padding:8px 20px 24px}
+article{padding:18px 0;border-bottom:1px solid #c3d0da}
+h2{margin:0;font-size:22px;line-height:1.35}time{display:block;font-size:16px;color:#4c6076}article p{margin:6px 0 0}
+.hol time,.hol h2{color:#b52d1a}.ch time,.ch h2{color:#6a3f8c}
+label{display:flex;gap:12px;align-items:center;min-height:48px;margin-top:14px;font-size:17px}input{width:22px;height:22px;accent-color:#6a3f8c}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px 0}
+nav button{font:inherit;font-weight:600;min-height:50px;border:1.5px solid #1b2b43;border-radius:4px;background:#fff;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #2c6a9e;outline-offset:2px}footer{padding:0 20px calc(28px + env(safe-area-inset-bottom));font-size:14px;color:#4c6076}
+</style></head><body>
+<header><p>서울 열두 달 2027</p><h1 id="t"></h1><p id="place"></p></header>
+<main><div id="list"></div><label><input type="checkbox" id="c">기독교 절기도 보기</label><nav><button id="prev"></button><button id="next"></button></nav></main>
+<footer>날짜는 2027년 월력요항(우주항공청공고 제2026-0078호) 기준입니다. 이 쪽은 아무 정보도 모으지 않습니다.</footer>
+<script>
+// Short origin stories for the season page, and the church year. Dates are 2027. Checked 2026-12-24, sources in 검증/유래_출처.md
+const TERM_STORY = [
+  ['입춘', '02-04', '봄의 시작. 대문에 입춘대길 같은 글귀를 써 붙입니다.'],
+  ['우수', '02-19', '눈이 녹아 비가 된다는 뜻. 대동강 물도 풀린다고 했습니다.'],
+  ['경칩', '03-06', '겨울잠 자던 벌레와 개구리가 깨어나는 때입니다.'],
+  ['춘분', '03-21', '낮과 밤의 길이가 거의 같아지고, 이때부터 낮이 더 길어집니다.'],
+  ['청명', '04-05', '하늘이 맑아지는 때. 논밭의 둑을 손질하며 봄 농사를 준비합니다.'],
+  ['곡우', '04-20', '곡식을 기름지게 하는 봄비. 볍씨를 담가 못자리를 준비합니다.'],
+  ['입하', '05-06', '여름의 시작. 산과 들이 푸르러지고 농사일이 바빠집니다.'],
+  ['소만', '05-21', '햇볕이 넉넉해 만물이 자라 가득 찬다는 뜻입니다.'],
+  ['망종', '06-06', '까끄라기 있는 곡식의 씨를 뿌리는 때. 보리를 베고 모를 냅니다.'],
+  ['하지', '06-21', '한 해 가운데 낮이 가장 긴 날. 햇감자를 캐 먹습니다.'],
+  ['소서', '07-07', '작은 더위. 장마가 이어지고 논에서는 김을 맵니다.'],
+  ['대서', '07-23', '큰 더위. 염소 뿔도 녹는다는 말이 있을 만큼 덥습니다.'],
+  ['입추', '08-08', '가을의 시작. 김장에 쓸 무와 배추를 심습니다.'],
+  ['처서', '08-23', '더위가 그친다는 뜻. 모기도 입이 비뚤어진다고 합니다.'],
+  ['백로', '09-08', '밤 기온이 내려가 풀잎에 흰 이슬이 맺히는 때입니다.'],
+  ['추분', '09-23', '다시 낮과 밤의 길이가 거의 같아지고, 이때부터 밤이 더 길어집니다.'],
+  ['한로', '10-08', '찬 이슬이 맺히는 때. 서리가 내리기 전에 추수를 서두릅니다.'],
+  ['상강', '10-24', '서리가 내리기 시작하고 단풍이 짙어집니다.'],
+  ['입동', '11-08', '겨울의 시작. 이 무렵 김장을 담급니다.'],
+  ['소설', '11-22', '작은 눈. 첫눈이 내리고 얼음이 얼기 시작합니다.'],
+  ['대설', '12-07', '큰 눈. 이때 눈이 많이 오면 이듬해 풍년이 든다고 했습니다.'],
+  ['동지', '12-22', '한 해 가운데 밤이 가장 긴 날. 붉은 팥죽을 쑤어 먹습니다.'],
+  ['소한', '01-05', '작은 추위라는 이름과 달리 한 해 가운데 가장 추운 무렵입니다.'],
+  ['대한', '01-20', '큰 추위. 스물네 절기의 마지막으로 겨울을 매듭짓습니다.'],
+];
+const FOLK_STORY = [
+  ['설날', '02-07', '음력 1월 1일. 차례를 지내고 세배를 하며 떡국을 먹습니다. 1985년 민속의 날로 하루 쉬다가 1989년 설날이라는 이름과 사흘 연휴를 되찾았습니다.'],
+  ['정월대보름', '02-21', '음력 1월 15일, 새해 첫 보름. 오곡밥과 부럼을 먹고 달맞이를 하며 풍년을 빕니다.'],
+  ['한식', '04-06', '동지에서 105일째 되는 날. 불을 쓰지 않고 찬 음식을 먹던 데서 온 이름으로, 조상의 무덤을 돌봅니다.'],
+  ['단오', '06-09', '음력 5월 5일. 창포물에 머리를 감고 그네뛰기와 씨름을 즐깁니다.'],
+  ['삼복', '07-20', '초복은 7월 20일, 중복은 7월 30일, 말복은 8월 9일. 가장 더운 때라 삼계탕 같은 음식으로 기운을 돋웁니다.'],
+  ['칠석', '08-08', '음력 7월 7일. 견우와 직녀가 까마귀와 까치가 놓은 오작교에서 한 해에 한 번 만난다는 날입니다.'],
+  ['추석', '09-15', '음력 8월 15일. 신라의 길쌈 내기 가배에서 비롯했다고 전합니다. 햇곡식으로 송편을 빚고 차례와 성묘를 합니다.'],
+];
+const HOLIDAY_STORY = [
+  ['새해 첫날', '01-01', '1896년부터 태양력을 쓰면서 양력 1월 1일이 한 해의 첫날이 되었습니다.'],
+  ['삼일절', '03-01', '1919년 3월 1일 독립을 선언하고 만세를 부른 날. 1949년 국경일로 정했습니다.'],
+  ['노동절', '05-01', '1886년 미국 노동자들이 하루 8시간 노동을 요구한 파업에서 비롯했습니다. 우리나라에서는 1923년에 첫 행사가 열렸고, 2026년에 공휴일이 되었습니다.'],
+  ['어린이날', '05-05', '1922년 천도교소년회가 시작하고, 이듬해 방정환 등이 여러 소년 단체와 함께 크게 기념하며 널리 퍼졌습니다. 광복 뒤 5월 5일로 옮겼고 1975년 공휴일이 되었습니다.'],
+  ['부처님 오신 날', '05-13', '음력 4월 8일, 석가모니가 태어난 날. 절과 거리에 연등을 밝힙니다. 1975년 공휴일이 되었습니다.'],
+  ['현충일', '06-06', '나라를 위해 목숨을 바친 이들을 기리는 날. 1956년에 정했고, 오전 10시에 묵념합니다.'],
+  ['제헌절', '07-17', '1948년 7월 17일 헌법을 공포한 날. 2008년부터 쉬지 않다가 2026년에 다시 공휴일이 되었습니다.'],
+  ['광복절', '08-15', '1945년 일제의 지배에서 벗어난 것과 1948년 대한민국 정부 수립을 함께 기리는 날입니다.'],
+  ['개천절', '10-03', '단군왕검이 고조선을 세운 것을 기리는 날. 본래 음력 10월 3일이었으나 1949년부터 양력으로 지킵니다.'],
+  ['한글날', '10-09', '1446년 훈민정음 반포를 기리는 날. 1926년 가갸날로 시작했고, 1991년부터 쉬지 않다가 2013년에 다시 공휴일이 되었습니다.'],
+  ['성탄절', '12-25', '예수가 태어난 것을 기리는 날. 1949년 공휴일로 정했습니다.'],
+  ['대체공휴일', '', '공휴일이 주말이나 다른 공휴일과 겹치면 다음 평일에 쉬는 제도로, 2014년에 처음 적용했습니다. 새해 첫날과 현충일은 해당하지 않고, 설과 추석은 일요일이나 다른 공휴일과 겹칠 때만 해당합니다.'],
+];
+// id, label for the date cell, full name, date, story
+const CHURCH = [
+  ['epiphany', '주현절', '주현절', '01-06', '동방박사들이 아기 예수님을 찾아온 일을 기념합니다. 예수님이 온 세상에 드러나신 날이라는 뜻입니다.'],
+  ['ash', '재의|수요일', '재의 수요일', '02-10', '사순절이 시작되는 날. 주일을 뺀 부활절 전 40일 동안 예수님의 고난을 묵상합니다.'],
+  ['palm', '종려주일', '종려주일', '03-21', '예수님이 예루살렘에 들어오실 때 사람들이 종려나무 가지를 들고 맞은 날. 고난주간이 시작됩니다.'],
+  ['maundy', '성목요일', '성목요일', '03-25', '예수님이 제자들의 발을 씻기고 마지막 만찬을 나누신 날입니다.'],
+  ['friday', '성금요일', '성금요일', '03-26', '예수님이 십자가에서 돌아가신 날입니다.'],
+  ['easter', '부활절', '부활절', '03-28', '예수님이 다시 살아나신 날. 3월 21일 이후 첫 보름 다음에 오는 주일이라 해마다 날짜가 바뀝니다.'],
+  ['ascension', '승천일', '승천일', '05-06', '부활하신 예수님이 하늘로 올라가신 날. 부활절부터 헤아려 40일째입니다.'],
+  ['pentecost', '성령강림|주일', '성령강림주일', '05-16', '부활절부터 헤아려 50일째, 제자들에게 성령이 내려온 날. 교회의 생일이라고도 합니다.'],
+  ['trinity', '삼위일체|주일', '삼위일체주일', '05-23', '성령강림주일 다음 주일. 성부, 성자, 성령 하나님을 함께 기립니다.'],
+  ['barley', '맥추감사|주일', '맥추감사주일', '07-04', '한 해의 절반을 지켜 주신 것에 감사하는 날. 구약의 맥추절에서 이름을 따왔고, 한국 교회는 흔히 7월 첫 주일에 지킵니다.'],
+  ['reformation', '종교개혁|주일', '종교개혁주일', '10-31', '1517년 10월 31일 마르틴 루터가 95개조 논제를 발표한 것을 기념해 10월 마지막 주일에 지킵니다.'],
+  ['thanks', '추수감사|주일', '추수감사주일', '11-21', '한 해의 수확에 감사하는 날. 한국 교회는 흔히 11월 셋째 주일에 지키며 교회마다 다를 수 있습니다.'],
+  ['advent', '대림절|첫 주일', '대림절 첫 주일', '11-28', '성탄절 전 네 주일 동안 예수님의 오심을 기다리는 절기. 교회의 한 해가 이때 시작됩니다.'],
+  ['christmas', '성탄절', '성탄절', '12-25', '예수님이 태어나신 것을 기뻐하는 날입니다.'],
+];
+const SCENES={"0": {"name": "서울 전경, 한 장에 사계절", "color": "#2F4F73"}, "1": {"name": "한양도성 해돋이", "color": "#2F4F73"}, "2": {"name": "북촌 가회동 골목, 설날 아침", "color": "#6B7480"}, "3": {"name": "창덕궁 홍매화, 이른 아침", "color": "#B8506A"}, "4": {"name": "석촌호수 벚꽃과 롯데월드타워, 한낮", "color": "#5F93B5"}, "5": {"name": "여의도 한강공원 봄 소풍, 오후", "color": "#4F8A5B"}, "6": {"name": "경의선숲길 철길, 늦은 오후", "color": "#2F6B4F"}, "7": {"name": "비 오는 저녁, 망원시장", "color": "#35596B"}, "8": {"name": "인왕산 수성동 계곡, 한낮", "color": "#3F7A6C"}, "9": {"name": "경회루 한가위 보름달, 밤", "color": "#27385C"}, "10": {"name": "하늘공원 억새와 노을, 저녁", "color": "#B5713A"}, "11": {"name": "정동길 은행잎, 맑은 낮", "color": "#B8902F"}, "12": {"name": "첫눈 내리는 남산, 밤", "color": "#2B3557"}};
+const $ = i => document.getElementById(i), WD = '일월화수목금토', wd = k => WD[new Date(Date.UTC(2027, +k.slice(0, 2) - 1, +k.slice(3))).getUTCDay()];
+let m = 1, c = false;
+function read() { const h = /^#(\d{1,2})(c?)$/.exec(location.hash); m = h && +h[1] >= 1 && +h[1] <= 12 ? +h[1] : 1; c = !!(h && h[2]); }
+function show() {
+  const p = String(m).padStart(2, '0') + '-', L = [];
+  for (const [n, k, t] of TERM_STORY) if (k.startsWith(p)) L.push([k, n, t, '']);
+  for (const [n, k, t] of FOLK_STORY) if (k.startsWith(p)) L.push([k, n, t, '']);
+  if (m === 8) L.push(['08-09', '말복', '입추가 지난 뒤 첫 경일. 삼복더위의 마지막 고비입니다.', '']);
+  for (const [n, k, t] of HOLIDAY_STORY) if (k && k.startsWith(p)) L.push([k, n, t, 'hol']);
+  if (c) for (const [, , n, k, t] of CHURCH) if (k.startsWith(p)) L.push([k, n, t, 'ch']);
+  L.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+  $('t').textContent = m + '월'; $('place').textContent = SCENES[m].name; document.documentElement.style.setProperty('--c', SCENES[m].color); $('c').checked = c;
+  $('list').replaceChildren(...L.map(([k, n, t, g]) => { const a = document.createElement('article'), d = document.createElement('time'), h = document.createElement('h2'), q = document.createElement('p'); a.className = g; d.dateTime = '2027-' + k; d.textContent = `${+k.slice(0, 2)}월 ${+k.slice(3)}일 ${wd(k)}요일`; h.textContent = n; q.textContent = t; a.append(d, h, q); return a; }));
+  $('prev').textContent = m > 1 ? `${m - 1}월 이야기` : ''; $('prev').style.visibility = m > 1 ? '' : 'hidden'; $('next').textContent = m < 12 ? `${m + 1}월 이야기` : ''; $('next').style.visibility = m < 12 ? '' : 'hidden';
+}
+const go = (a, b) => { history.replaceState(null, '', `#${a}${b ? 'c' : ''}`); read(); show(); };
+$('prev').onclick = () => { go(m - 1, c); scrollTo(0, 0); }; $('next').onclick = () => { go(m + 1, c); scrollTo(0, 0); }; $('c').onchange = () => go(m, $('c').checked); addEventListener('hashchange', () => { read(); show(); }); read(); show();
+</script></body></html>
