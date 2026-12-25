@@ -1112,16 +1112,42 @@ function accept(o) {
 }
 function keep() { try { localStorage.setItem(KEY, JSON.stringify(st)); canStore = true; } catch (e) { canStore = false; } }
 
+// Samsung Internet (and a few other Android views) repaints pages in dark mode: dark shapes turn pale on grey paper, while photographs only get dimmer.
+// It never tells the page, so on Android the finished preview is laid over the drawing as one picture. Printing and PDF do not use it.
+const FLAT = /Android|SamsungBrowser/i.test(navigator.userAgent) || (/Linux/.test(navigator.userAgent) && navigator.maxTouchPoints > 0);
+let flatNo = 0, flatW = 0, flatUrl = '';
+const flatWant = () => Math.round(Math.min(2600, Math.max(1600, $('sheet').clientWidth * (window.devicePixelRatio || 1))));
+async function flatten() {
+  const no = ++flatNo, spot = $('art').firstChild.children[2], pg = page; if (!FLAT || $('scroll').hidden) return;
+  try {
+    await new Promise(r => setTimeout(r, 40)); if (no !== flatNo) return;
+    const w = flatWant(), k = w / pg.W, c = el('canvas', { width: w, height: Math.round(pg.H * k) }), x = c.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high';
+    for (const g of pg.groups) {
+      if (g.img) { const i = new Image(); i.src = g.img.img; await i.decode(); if (no !== flatNo) return; x.setTransform(k, 0, 0, k, 0, 0); x.drawImage(i, g.x, g.y, g.w, g.h); continue; }
+      x.setTransform(k * g.k, 0, 0, k * g.k, k * g.x, k * g.y);
+      for (const p of g.S) {
+        const d = new Path2D(p.d); if (p.f) { x.fillStyle = p.f; x.fill(d); }
+        if (p.s) { x.strokeStyle = p.s; x.lineWidth = p.w; x.lineCap = p.r ? 'round' : 'butt'; x.lineJoin = p.r ? 'round' : 'miter'; x.stroke(d); }
+      }
+    }
+    const u = URL.createObjectURL(await new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(Error('그림')), 'image/jpeg', .92))), i = new Image(); i.src = u; await i.decode();
+    if (no !== flatNo) return URL.revokeObjectURL(u);
+    spot.innerHTML = `<image href="${u}" width="${num3(pg.W)}" height="${num3(pg.H)}" preserveAspectRatio="none"/>`; flatW = w;
+    if (flatUrl) URL.revokeObjectURL(flatUrl); flatUrl = u;
+  } catch (e) { if (no === flatNo) spot.innerHTML = ''; }                                  // the drawing underneath is always the right one
+}
+
 function draw() {
   const at = cur === HELP ? 1 : cur, pic = at <= 12 ? picOf(st, at) : null, low = !!pic && !!artOf(pic).low; page = buildAny(st, at);
   if (low) getPics([at]).then(ok => { if (ok) draw(); });
   const g = x => { const s = toSVG({ ...page, groups: x }); return s.slice(s.indexOf('>') + 1, -6); };
   const z = st.size, head = cur > 12 && cur !== HELP ? picOf(st, 0) : null, key = [cur, pic ? pic.id + low : '', cur ? '' : st.art.set, z.w, z.h, z.bleed, z.spring, head ? head.id + JSON.stringify(st.faith) : ''].join('|'), last = page.groups.slice(-1), box = $('art');
   if (key !== artKey) {
-    box.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${num3(page.W)} ${num3(page.H)}" aria-hidden="true"><g>${g(page.groups.slice(0, -1))}</g><g></g><g></g></svg>`;
+    box.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${num3(page.W)} ${num3(page.H)}" aria-hidden="true"><g>${g(page.groups.slice(0, -1))}</g><g></g><g></g><g></g></svg>`;
     artKey = key; $('scroll').style.setProperty('--ratio', page.W / page.H);
   }
-  const [, fg, gd] = box.firstChild.children; fg.innerHTML = g(last);
+  const [, fg, , gd] = box.firstChild.children; fg.innerHTML = g(last);
   const b = z.bleed, m = page.m, w = page.W / 420;
   gd.innerHTML = guides ? `<rect x="${b}" y="${b}" width="${z.w}" height="${z.spring}" fill="#e08a1e" opacity=".4"/><rect x="${b}" y="${b}" width="${z.w}" height="${z.h}" fill="none" stroke="#b400b4" stroke-width="${w}" stroke-dasharray="${4 * w} ${3 * w}"/>` +
     `<rect x="${m.x0}" y="${b + z.spring}" width="${m.x1 - m.x0}" height="${m.g1 - b - z.spring}" fill="none" stroke="#1b8a5a" stroke-width="${w}"/>` : '';
@@ -1136,7 +1162,7 @@ function draw() {
   [...$('months').children].forEach((n, i) => n.setAttribute('aria-current', TABS[i] === cur));
   const off = cur === HELP || (cur === FAITH_PAGE && st.faith.kind === 'none'); $('help').hidden = cur !== HELP; $('hits').hidden = cur === HELP;
   $('lead').textContent = cur === 0 ? '표지입니다. 달력 이름은 아래 칸에서 바꿉니다.' : cur === TERM_PAGE ? '표지 다음에 넣는 쪽입니다. 아래에서 글로도 읽을 수 있습니다.' : cur === FAITH_PAGE ? '달력에 표시할 종교 절기를 고릅니다.' : cur === HELP ? '처음 쓰시면 차례대로 읽어 보세요.' : '날짜를 누르면 일정을 넣거나 지웁니다.';
-  $('scroll').hidden = off; $('zoom').parentNode.hidden = off; faithBox(); reading(); artBox();
+  $('scroll').hidden = off; $('zoom').parentNode.hidden = off; flatten(); faithBox(); reading(); artBox();
   lists(); sizeText(); pdfText();
 }
 const datesOf = e => e.lunar ? lunarToSolar(...e.lunar).map(x => x.md) : [e.md];
@@ -1364,7 +1390,8 @@ function start() {
   };
   $('kE').onclick = () => setKind('event'); $('kB').onclick = () => setKind('birth');
   $('dClose').onclick = () => $('dlg').close(); $('dlg').onclose = () => { dlgKey = ''; }; $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
-  $('zoom').onclick = () => { zoomed = !zoomed; $('scroll').classList.toggle('big', zoomed); $('zoom').setAttribute('aria-pressed', zoomed); if (zoomed) { const s = $('scroll'); s.scrollLeft = 0; } };
+  if (FLAT) addEventListener('resize', () => { if (!$('scroll').hidden && flatWant() > flatW * 1.15) flatten(); });
+  $('zoom').onclick = () => { zoomed = !zoomed; $('scroll').classList.toggle('big', zoomed); $('zoom').setAttribute('aria-pressed', zoomed); flatten(); if (zoomed) { const s = $('scroll'); s.scrollLeft = 0; } };
   $('guide').onclick = () => { guides = !guides; $('guide').setAttribute('aria-pressed', guides); $('legend').hidden = !guides; draw(); };
   for (const i of ['sw', 'sh', 'sb', 'ss']) $(i).onchange = readSize;
   $('name').oninput = () => { st.name = clean($('name').value); change(); };
