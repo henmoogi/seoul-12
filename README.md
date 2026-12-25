@@ -3,6 +3,7 @@
 크기, 일정, 그림을 골라 인쇄용 PDF로 받는 2027년 벽걸이 달력입니다. 설치하지 않고 휴대폰이나 PC에서 바로 열어 씁니다.
 
 - 달력 앱: https://henmoogi.github.io/seoul-12/
+- 만든 이야기와 쓰는 법: https://blog.naver.com/henmoogi/224530396305
 - 달력의 QR코드가 여는 '이달의 이야기': https://henmoogi.github.io/seoul-12/s/ (뒤에 `#3`을 붙이면 3월, `#3c`는 기독교 절기 포함)
 
 ## 알아 둘 것
