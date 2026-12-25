@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="format-detection" content="telephone=no,date=no">
-<title>서울 열두 달 2027 달력</title>
-<meta name="description" content="크기, 일정, 그림을 골라 인쇄용 PDF로 받는 2027년 벽걸이 달력">
-<meta property="og:title" content="서울 열두 달 2027 달력">
-<meta property="og:description" content="크기, 일정, 그림을 골라 인쇄용 PDF로 받는 2027년 벽걸이 달력">
+<title>모두의 달력 2027</title>
+<meta name="description" content="내 일정과 사진을 넣어 나만의 달력을 만들고, 인쇄용 PDF로 받으세요">
+<meta property="og:title" content="모두의 달력 2027">
+<meta property="og:description" content="내 일정과 사진을 넣어 나만의 달력을 만들고, 인쇄용 PDF로 받으세요">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://henmoogi.github.io/seoul-12/">
 <meta property="og:image" content="https://henmoogi.github.io/seoul-12/p/02Bm.jpg">
@@ -151,7 +151,7 @@ input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var
 </head>
 <body>
 <header class="top">
-  <h1><span id="mark" aria-hidden="true"></span><span class="sr">서울 열두 달 2027 달력</span></h1>
+  <h1><span id="mark" aria-hidden="true"></span><span class="sr">모두의 달력 2027</span></h1>
   <nav class="months" aria-label="달 고르기" id="months"></nav>
 </header>
 <aside class="inapp" id="inapp" aria-label="여는 방법" hidden>
@@ -1489,7 +1489,7 @@ function start() {
   try { const s = localStorage.getItem(KEY); if (s) st = accept(JSON.parse(s)); } catch (e) { st = fresh(); }
   keep();
   { // word mark, drawn with the calendar's own letters
-    const t = '서울 열두 달 2027', S = 1000; let x = 0, d = '';
+    const t = '모두의 달력 2027', S = 1000; let x = 0, d = '';
     for (const c of t) { const g = glyphOf('b', c); if (g) { const P = p => (x + p[0]).toFixed(0) + ' ' + (S * .88 - p[1]).toFixed(0); for (const s of g.seg) d += s[0] === 'Z' ? 'Z' : s[0] === 'Q' ? 'Q' + P(s[1]) + ' ' + P(s[2]) : s[0] + P(s[1]); x += g.adv; } }
     $('mark').innerHTML = `<svg viewBox="0 0 ${x} ${S * 1.1}"><path d="${d}" fill="#fff"/></svg>`;
   }
