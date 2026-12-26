@@ -7,7 +7,7 @@
 body{margin:0;background:#fff;color:#1b2b43;font:18px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
 header{background:var(--c,#2f4f73);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 20px 26px}
 header>*,main,footer{max-width:640px;margin-inline:auto}
-header p{margin:0;font-size:16px}h1{font-size:44px;line-height:1.15;margin:2px 0 6px}
+header p{margin:0;font-size:16px}h1{font-size:44px;line-height:1.15;margin:2px 0 6px}h1 small{font-size:24px;margin-right:8px}
 main{padding:8px 20px 24px}
 article{padding:18px 0;border-bottom:1px solid #c3d0da}
 h2{margin:0;font-size:22px;line-height:1.35}time{display:block;font-size:16px;color:#4c6076}article p{margin:6px 0 0}
@@ -19,7 +19,7 @@ nav button{font:inherit;font-weight:600;min-height:50px;border:1.5px solid #1b2b
 </style></head><body>
 <header><p>모두의 벽달력 2027</p><h1 id="t"></h1><p id="place"></p></header>
 <main><div id="list"></div><label><input type="checkbox" id="c">기독교 절기도 보기</label><nav><button id="prev"></button><button id="next"></button></nav></main>
-<footer>날짜는 2027년 월력요항(우주항공청공고 제2026-0078호) 기준입니다. 이 쪽은 아무 정보도 모으지 않습니다.</footer>
+<footer><span id="src"></span> 이 쪽은 아무 정보도 모으지 않습니다.</footer>
 <script>
 // Short origin stories for the season page, and the church year. Dates are 2027. Checked 2026-12-24, sources in 검증/유래_출처.md
 const TERM_STORY = [
@@ -71,6 +71,11 @@ const HOLIDAY_STORY = [
   ['성탄절', '12-25', '예수가 태어난 것을 기리는 날. 1949년 공휴일로 정했습니다.'],
   ['대체공휴일', '', '공휴일이 주말이나 다른 공휴일과 겹치면 다음 평일에 쉬는 제도로, 2014년에 처음 적용했습니다. 새해 첫날과 현충일은 해당하지 않고, 설과 추석은 일요일이나 다른 공휴일과 겹칠 때만 해당합니다.'],
 ];
+// the two months before the year (November and December 2026), so that the calendar can hang before it begins. Checked against KASI calendarData 2026
+const BEFORE = {
+  terms: { '11-07': '입동', '11-22': '소설', '12-07': '대설', '12-22': '동지' }, holidays: { '12-25': '성탄절' },
+  church: { thanks: '11-15', advent: '11-29', christmas: '12-25' }, next: { 12: '성탄절 25일', 1: '새해 첫날 1일' },
+};
 // id, label for the date cell, full name, date, story
 const CHURCH = [
   ['epiphany', '주현절', '주현절', '01-06', '동방박사들이 아기 예수님을 찾아온 일을 기념합니다. 예수님이 온 세상에 드러나신 날이라는 뜻입니다.'],
@@ -89,20 +94,22 @@ const CHURCH = [
   ['christmas', '성탄절', '성탄절', '12-25', '예수님이 태어나신 것을 기뻐하는 날입니다.'],
 ];
 const SCENES={"0": {"name": "서울 전경, 한 장에 사계절", "color": "#2F4F73"}, "1": {"name": "한양도성 해돋이", "color": "#2F4F73"}, "2": {"name": "북촌 가회동 골목, 설날 아침", "color": "#6B7480"}, "3": {"name": "창덕궁 홍매화, 이른 아침", "color": "#B8506A"}, "4": {"name": "석촌호수 벚꽃과 롯데월드타워, 한낮", "color": "#5F93B5"}, "5": {"name": "여의도 한강공원 봄 소풍, 오후", "color": "#4F8A5B"}, "6": {"name": "경의선숲길 철길, 늦은 오후", "color": "#2F6B4F"}, "7": {"name": "비 오는 저녁, 망원시장", "color": "#35596B"}, "8": {"name": "인왕산 수성동 계곡, 한낮", "color": "#3F7A6C"}, "9": {"name": "경회루 한가위 보름달, 밤", "color": "#27385C"}, "10": {"name": "하늘공원 억새와 노을, 저녁", "color": "#B5713A"}, "11": {"name": "정동길 은행잎, 맑은 낮", "color": "#B8902F"}, "12": {"name": "첫눈 내리는 남산, 밤", "color": "#2B3557"}};
-const $ = i => document.getElementById(i), WD = '일월화수목금토', wd = k => WD[new Date(Date.UTC(2027, +k.slice(0, 2) - 1, +k.slice(3))).getUTCDay()];
-let m = 1, c = false;
-function read() { const h = /^#(\d{1,2})(c?)$/.exec(location.hash); m = h && +h[1] >= 1 && +h[1] <= 12 ? +h[1] : 1; c = !!(h && h[2]); }
+const $ = i => document.getElementById(i), WD = '일월화수목금토', wd = (y, k) => WD[new Date(Date.UTC(y, +k.slice(0, 2) - 1, +k.slice(3))).getUTCDay()];
+// months count on from the year before: 0 is December 2026, -1 is November 2026
+let m = 1, c = false; const mon = n => n < 1 ? n + 12 : n, label = n => (n < 1 ? '2026년 ' : '') + mon(n) + '월';
+function read() { const h = /^#(-1|\d{1,2})(c?)$/.exec(location.hash); m = h && +h[1] >= -1 && +h[1] <= 12 ? +h[1] : 1; c = !!(h && h[2]); }
 function show() {
-  const p = String(m).padStart(2, '0') + '-', L = [];
-  for (const [n, k, t] of TERM_STORY) if (k.startsWith(p)) L.push([k, n, t, '']);
-  for (const [n, k, t] of FOLK_STORY) if (k.startsWith(p)) L.push([k, n, t, '']);
+  const old = m < 1, y = old ? 2026 : 2027, p = String(mon(m)).padStart(2, '0') + '-', L = [], was = (o, n) => Object.keys(o).find(k => o[k] === n) || '';
+  for (const [n, k27, t] of TERM_STORY) { const k = old ? was(BEFORE.terms, n) : k27; if (k.startsWith(p)) L.push([k, n, t, '']); }
+  if (!old) for (const [n, k, t] of FOLK_STORY) if (k.startsWith(p)) L.push([k, n, t, '']);
   if (m === 8) L.push(['08-09', '말복', '입추가 지난 뒤 첫 경일. 삼복더위의 마지막 고비입니다.', '']);
-  for (const [n, k, t] of HOLIDAY_STORY) if (k && k.startsWith(p)) L.push([k, n, t, 'hol']);
-  if (c) for (const [, , n, k, t] of CHURCH) if (k.startsWith(p)) L.push([k, n, t, 'ch']);
+  for (const [n, k27, t] of HOLIDAY_STORY) { const k = old ? was(BEFORE.holidays, n) : k27; if (k && k.startsWith(p)) L.push([k, n, t, 'hol']); }
+  if (c) for (const [id, , n, k27, t] of CHURCH) { const k = old ? BEFORE.church[id] || '' : k27; if (k.startsWith(p)) L.push([k, n, t, 'ch']); }
   L.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
-  $('t').textContent = m + '월'; $('place').textContent = SCENES[m].name; document.documentElement.style.setProperty('--c', SCENES[m].color); $('c').checked = c;
-  $('list').replaceChildren(...L.map(([k, n, t, g]) => { const a = document.createElement('article'), d = document.createElement('time'), h = document.createElement('h2'), q = document.createElement('p'); a.className = g; d.dateTime = '2027-' + k; d.textContent = `${+k.slice(0, 2)}월 ${+k.slice(3)}일 ${wd(k)}요일`; h.textContent = n; q.textContent = t; a.append(d, h, q); return a; }));
-  $('prev').textContent = m > 1 ? `${m - 1}월 이야기` : ''; $('prev').style.visibility = m > 1 ? '' : 'hidden'; $('next').textContent = m < 12 ? `${m + 1}월 이야기` : ''; $('next').style.visibility = m < 12 ? '' : 'hidden';
+  const s = document.createElement('small'); s.textContent = '2026년'; $('t').replaceChildren(...(old ? [s] : []), mon(m) + '월'); $('place').textContent = SCENES[mon(m)].name; document.documentElement.style.setProperty('--c', SCENES[mon(m)].color); $('c').checked = c;
+  $('src').textContent = old ? '날짜는 한국천문연구원 자료 기준입니다.' : '날짜는 2027년 월력요항(우주항공청공고 제2026-0078호) 기준입니다.';
+  $('list').replaceChildren(...L.map(([k, n, t, g]) => { const a = document.createElement('article'), d = document.createElement('time'), h = document.createElement('h2'), q = document.createElement('p'); a.className = g; d.dateTime = y + '-' + k; d.textContent = `${+k.slice(0, 2)}월 ${+k.slice(3)}일 ${wd(y, k)}요일`; h.textContent = n; q.textContent = t; a.append(d, h, q); return a; }));
+  $('prev').textContent = m > -1 ? `${label(m - 1)} 이야기` : ''; $('prev').style.visibility = m > -1 ? '' : 'hidden'; $('next').textContent = m < 12 ? `${label(m + 1)} 이야기` : ''; $('next').style.visibility = m < 12 ? '' : 'hidden';
 }
 const go = (a, b) => { history.replaceState(null, '', `#${a}${b ? 'c' : ''}`); read(); show(); };
 $('prev').onclick = () => { go(m - 1, c); scrollTo(0, 0); }; $('next').onclick = () => { go(m + 1, c); scrollTo(0, 0); }; $('c').onchange = () => go(m, $('c').checked); addEventListener('hashchange', () => { read(); show(); }); read(); show();

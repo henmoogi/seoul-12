@@ -37,7 +37,9 @@ button.quiet{border-color:transparent;background:none;color:var(--soft);text-dec
 .top{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:calc(10px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
 #mark svg{display:block;height:22px;width:auto;margin-left:4px}
 .months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-top:4px}
-.months button:nth-child(-n+4){grid-column:span 3;min-height:40px}
+.months button:nth-child(-n+6){grid-column:span 2;min-height:40px}
+.months small{display:block;font-size:12px;line-height:1.1}
+.months button:nth-child(n+5):nth-child(-n+6){line-height:1.2}
 .months button{border:0;border-radius:0;background:none;color:#a9c0d1;padding:0;font-variant-numeric:tabular-nums;border-bottom:4px solid transparent}
 .months button:hover{color:#fff;background:#2f4f73}
 .months button[aria-current=true]{color:#fff;border-bottom-color:#d43d2a}
@@ -129,7 +131,7 @@ dialog form{padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
 .dHead h2{font-size:19px;line-height:1.4}
 .x{border-color:transparent;background:none;color:var(--soft);padding:0 4px;margin-top:-8px}
 @media (max-width:899px){dialog{margin:auto 0 0;width:100%;border-radius:10px 10px 0 0}main{gap:16px}.panel{margin:0 calc(-1*max(12px,env(safe-area-inset-left)))}}
-@media (min-width:900px){main{grid-template-columns:minmax(0,1fr) 372px;gap:32px;padding:24px 28px 48px}.top{padding:10px 28px 0;display:flex;align-items:end;gap:36px}.top h1{padding-bottom:12px}.months{flex:1;max-width:920px;grid-template-columns:repeat(4,1.7fr) repeat(12,minmax(0,1fr))}.months button:nth-child(-n+4){grid-column:auto;min-height:44px}.sheet{max-width:none}.picks{grid-template-columns:1fr 1fr;column-gap:28px}.picks li:nth-child(2){border-top:0}.read dl{display:grid;grid-template-columns:auto 1fr;column-gap:18px}.read dt small{display:block;margin:0}.read dd{margin-top:12px}.scroll{max-width:min(100%,calc((100vh - 190px)*var(--ratio,.71)*1.35))}.scroll.big{max-width:100%;max-height:calc(100vh - 170px)}.big .sheet{width:170%}}
+@media (min-width:900px){main{grid-template-columns:minmax(0,1fr) 372px;gap:32px;padding:24px 28px 48px}.top{padding:10px 28px 0;display:flex;align-items:end;gap:36px}.top h1{padding-bottom:12px}.months{flex:1;max-width:980px;grid-template-columns:repeat(4,1.6fr) repeat(2,1.3fr) repeat(12,minmax(0,1fr))}.months button:nth-child(-n+6){grid-column:auto;min-height:44px}.sheet{max-width:none}.picks{grid-template-columns:1fr 1fr;column-gap:28px}.picks li:nth-child(2){border-top:0}.read dl{display:grid;grid-template-columns:auto 1fr;column-gap:18px}.read dt small{display:block;margin:0}.read dd{margin-top:12px}.scroll{max-width:min(100%,calc((100vh - 190px)*var(--ratio,.71)*1.35))}.scroll.big{max-width:100%;max-height:calc(100vh - 170px)}.big .sheet{width:170%}}
 @media (prefers-reduced-motion:no-preference){button{transition:background-color .12s}}
 .pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .pics button{display:grid;align-content:start;min-width:0;padding:0 0 8px;border-color:var(--line);text-align:left;white-space:normal;font-size:14px;line-height:1.35;overflow:hidden}
@@ -166,6 +168,7 @@ input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var
     <div id="help" hidden>
       <article><h2>1. 일정 넣기</h2>
         <p>위에서 달을 고르고 날짜를 누르면 일정을 넣는 창이 열립니다. 생일과 기념일은 빨간 이름표로, 다른 일정은 파란 줄로 표시됩니다.</p>
+        <p>위쪽의 '26년 11월'과 '26년 12월'을 누르면 한 해가 시작되기 전 두 달도 만들 수 있습니다. 11월과 12월의 생일과 기념일은 2026년과 2027년에 모두 표시됩니다.</p>
         <p>음력 생일은 '음력 생일 넣기'에 음력 날짜를 넣으면 2027년 양력 날짜로 바꿔 넣습니다.</p>
       </article>
       <article><h2>2. 구글 캘린더에서 가져오기</h2>
@@ -184,7 +187,7 @@ input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var
       </article>
       <div class="import">
         <button type="button" class="main" id="icsOpen">캘린더 파일 열기 (ics, zip)</button><input id="icsFile" type="file" accept=".ics,.zip,text/calendar,application/zip" hidden>
-        <p class="hint">파일은 이 기기 안에서만 읽습니다. 2027년 일정만 보여 드리고, 고른 것만 달력에 넣습니다.</p>
+        <p class="hint">파일은 이 기기 안에서만 읽습니다. 2026년 11월부터 2027년 12월까지의 일정만 보여 드리고, 고른 것만 달력에 넣습니다.</p>
         <div id="found"><p class="hint" id="icsOut" role="status"></p>
         <div id="icsBox" hidden>
           <div class="chips"><button type="button" class="quiet" id="icsAll">모두 고르기</button><button type="button" class="quiet" id="icsNone">모두 빼기</button></div>
@@ -212,7 +215,7 @@ input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var
         <button type="button" id="aiCopy">부탁하는 글 복사</button><p class="hint" id="aiOut" role="status"></p>
         <label>AI가 준 목록 붙여 넣기<textarea id="aiText" rows="5" autocomplete="off" spellcheck="false" placeholder="생일 | 04-17 | 할머니 생신"></textarea></label>
         <button type="button" class="main" id="aiRead">목록 확인</button>
-        <p class="hint">AI에게 보낸 일정은 그 AI 회사로 전달됩니다. AI가 날짜를 틀릴 수 있으니 넣기 전에 확인하세요. 붙여 넣은 목록은 이 기기 안에서만 읽습니다. 직접 적은 목록도 같은 모양이면 됩니다.</p>
+        <p class="hint">AI에게 보낸 일정은 그 AI 회사로 전달됩니다. AI가 날짜를 틀릴 수 있으니 넣기 전에 확인하세요. 붙여 넣은 목록은 이 기기 안에서만 읽습니다. 직접 적은 목록도 같은 모양이면 됩니다. 2026년 일정은 2026-12-24처럼 연도까지 적으세요.</p>
       </div>
       <article><h2>5. 꾸미기</h2>
         <p>'그림 고르기'에서 한국, 해외 명소, 기독교 가운데 한 벌과 화풍(모네풍, 판화풍)을 고릅니다. 달마다 다른 벌의 그림을 섞어도 됩니다.</p>
@@ -220,7 +223,7 @@ input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var
         <p>'크기'에서 종이 크기를, '달력 이름과 표시'에서 이름, 음력 표시, QR 코드를 정합니다. 달마다 오른쪽 위에 있는 QR 코드를 휴대폰으로 찍으면 그달의 절기와 명절 이야기가 열립니다. 필요 없으면 끄세요. '종교' 탭에서는 기독교 절기를 골라 넣을 수 있습니다.</p>
       </article>
       <article><h2>6. 인쇄하기</h2>
-        <p>'레드프린팅에 맡기기'를 차례대로 따라 하면 주문용 PDF를 만들고 주문 쪽까지 갈 수 있습니다. 집이나 출력소에서 한 장만 뽑으려면 '인쇄용 PDF'에서 '보고 있는 쪽만'을 고르세요.</p>
+        <p>'레드프린팅에 맡기기'를 차례대로 따라 하면 주문용 PDF를 만들고 주문 쪽까지 갈 수 있습니다. 집이나 출력소에서 한 장만 뽑으려면 '인쇄용 PDF'에서 '보고 있는 쪽만'을 고르세요. '표지와 열두 달'에서 '2026년 11월과 12월도 넣기'를 켜면 열네 달짜리 달력이 됩니다.</p>
       </article>
       <article><h2>7. 보관하고 옮기기</h2>
         <p>넣은 일정과 사진은 이 기기의 이 브라우저에 남습니다. 다른 기기로 옮기거나 가족에게 주려면 '일정 파일'에서 파일로 저장한 뒤 그 기기에서 불러오세요.</p>
@@ -308,6 +311,7 @@ input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var
       <div id="pages" hidden>
         <label class="check"><input id="addTerms" type="checkbox" checked>절기 이야기 쪽 넣기</label>
         <label class="check"><input id="addFaith" type="checkbox" checked>기독교 절기 이야기 쪽 넣기</label>
+        <label class="check"><input id="addBefore" type="checkbox">2026년 11월과 12월도 넣기</label>
       </div>
       <p class="hint" id="pdfHint"></p>
       <button class="main" type="button" id="pdf">PDF 만들기</button>
@@ -324,7 +328,7 @@ input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var
       <p class="hint" id="oPrice"></p>
       <p class="hint">주문과 결제는 레드프린팅에서 직접 합니다. PDF를 올리면 달력에 적은 일정도 그 업체에 전달됩니다. 광고나 제휴가 아니며, PDF를 받는 다른 인쇄소에 맡겨도 됩니다.</p>
     </details>
-    <p class="foot">일정과 사진은 이 기기에만 남고 인터넷으로 보내지 않습니다. 공휴일·절기·음력은 2027년 월력요항(우주항공청공고 제2026-0078호) 기준입니다. 글꼴은 네이버 마루 부리입니다. 그림은 구글 플로우(AI)로 만들었고, 1월 '한양도성 해돋이'만 프로그램으로 그렸습니다.</p>
+    <p class="foot">일정과 사진은 이 기기에만 남고 인터넷으로 보내지 않습니다. 공휴일·절기·음력은 2027년 월력요항(우주항공청공고 제2026-0078호), 2026년 11월과 12월은 한국천문연구원 자료 기준입니다. 글꼴은 네이버 마루 부리입니다. 그림은 구글 플로우(AI)로 만들었고, 1월 '한양도성 해돋이'만 프로그램으로 그렸습니다.</p>
     <p class="foot"><a href="https://blog.naver.com/henmoogi/224530396305" target="_blank" rel="noopener noreferrer">이 달력을 만든 이야기와 쓰는 법(네이버 블로그)</a></p>
   </div>
 </main>
@@ -364,9 +368,9 @@ const FOLK = {
   '02-21': '정월|대보름', '04-06': '한식', '06-09': '단오', '08-08': '칠석', '07-20': '초복', '07-30': '중복',
   '08-09': '말복', '05-08': '어버이날', '05-15': '스승의 날',
 };
-// first solar day of each lunar month that touches 2027: [lunar year, lunar month, 'YYYY-MM-DD', days]
+// first solar day of each lunar month from November 2026 to December 2027: [lunar year, lunar month, 'YYYY-MM-DD', days]
 const LUNAR = [
-  [2026, 11, '2026-12-09', 30], [2026, 12, '2027-01-08', 30],
+  [2026, 9, '2026-10-11', 29], [2026, 10, '2026-11-09', 30], [2026, 11, '2026-12-09', 30], [2026, 12, '2027-01-08', 30],
   [2027, 1, '2027-02-07', 29], [2027, 2, '2027-03-08', 30], [2027, 3, '2027-04-07', 29], [2027, 4, '2027-05-06', 30],
   [2027, 5, '2027-06-05', 29], [2027, 6, '2027-07-04', 29], [2027, 7, '2027-08-02', 30], [2027, 8, '2027-09-01', 29],
   [2027, 9, '2027-09-30', 29], [2027, 10, '2027-10-29', 30], [2027, 11, '2027-11-28', 30], [2027, 12, '2027-12-28', 30],
@@ -429,6 +433,11 @@ const HOLIDAY_STORY = [
   ['성탄절', '12-25', '예수가 태어난 것을 기리는 날. 1949년 공휴일로 정했습니다.'],
   ['대체공휴일', '', '공휴일이 주말이나 다른 공휴일과 겹치면 다음 평일에 쉬는 제도로, 2014년에 처음 적용했습니다. 새해 첫날과 현충일은 해당하지 않고, 설과 추석은 일요일이나 다른 공휴일과 겹칠 때만 해당합니다.'],
 ];
+// the two months before the year (November and December 2026), so that the calendar can hang before it begins. Checked against KASI calendarData 2026
+const BEFORE = {
+  terms: { '11-07': '입동', '11-22': '소설', '12-07': '대설', '12-22': '동지' }, holidays: { '12-25': '성탄절' },
+  church: { thanks: '11-15', advent: '11-29', christmas: '12-25' }, next: { 12: '성탄절 25일', 1: '새해 첫날 1일' },
+};
 // id, label for the date cell, full name, date, story
 const CHURCH = [
   ['epiphany', '주현절', '주현절', '01-06', '동방박사들이 아기 예수님을 찾아온 일을 기념합니다. 예수님이 온 세상에 드러나신 날이라는 뜻입니다.'],
@@ -565,8 +574,9 @@ const rimOf = q => q.rim || q.set, HANG = { kr: 10, world: 13, faith: 14 }, hang
 const hanging = (M, q) => ({ k: M.kb / U, x: 0, y: hangTip(M, rimOf(q)), S: edgeOf(q, '_top') });
 // the picture moves down behind it, at most 8 mm on A3, and stops short of the numeral (left) and the name line (anywhere)
 const lower = (M, q, y, h, left, any) => Math.max(0, Math.min(8 * M.u, left - 1.5 * M.u - y - q.foot[0] * h, any - 1.5 * M.u - y - q.foot[1] * h));
-const LOOKS = [['monet', '모네풍'], ['print', '판화풍']], lookOf = q => q.style || 'print', picsFor = m => POOL.filter(q => q.page === m);
-function picOf(st, m) { const L = picsFor(m), a = st.art || { set: 'kr', look: 'print', pick: {} }; return L.find(q => q.id === a.pick[m]) || L.find(q => q.set === a.set && lookOf(q) === a.look) || L.find(q => q.set === a.set); }
+const LOOKS = [['monet', '모네풍'], ['print', '판화풍']], lookOf = q => q.style || 'print', picsFor = m => POOL.filter(q => q.page === (q.mine ? m : monOf(m)));
+// the months before the year start with the set's second scene when there is one, so that no picture hangs twice in a fourteen-month calendar
+function picOf(st, m) { const L = picsFor(m), a = st.art || { set: 'kr', look: 'print', pick: {} }, own = L.filter(q => q.set === a.set && lookOf(q) === a.look); return L.find(q => q.id === a.pick[m]) || (early(m) && own[1]) || own[0] || L.find(q => q.set === a.set); }
 // full picture if it is here, else the small one stretched (marked low, never printed)
 function artOf(q) {
   if (!q) return null; if (q.mine) return { w: q.w, h: q.h, fx: .5, img: q.img, bottom: edgeOf(q) }; if (ART[q.id]) return ART[q.id];
@@ -585,27 +595,36 @@ const day = s => Math.round(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slic
 const daysIn = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
 const weekday = (y, m, d) => new Date(Date.UTC(y, m - 1, d)).getUTCDay();
 const WD = '일월화수목금토';
-function lunarOf(m, d) {
-  const n = day(`${YEAR}-${md(m, d)}`);
+// pages: 0 the cover, 1-12 the months, 111 and 112 the November and December before them. A day of those two carries its year: '2026-12-24'
+const BEFORE_PAGES = [111, 112], early = p => p > 100, monOf = p => early(p) ? p - 100 : p, yearOf = p => early(p) ? YEAR - 1 : YEAR, hasPic = p => p <= 12 || early(p);
+const keyOf = (p, d) => (early(p) ? YEAR - 1 + '-' : '') + md(monOf(p), d), isoOf = k => k.length > 5 ? k : `${YEAR}-${k}`, pageOf = k => k.length > 5 ? 100 + +k.slice(5, 7) : +k.slice(0, 2);
+const nameOf = p => p === 0 ? '표지' : early(p) ? `${YEAR - 1}년 ${monOf(p)}월` : `${p}월`;
+function lunarOf(p, d) {
+  const n = day(isoOf(keyOf(p, d)));
   for (const [, lm, s, len] of LUNAR) { const k = n - day(s); if (k >= 0 && k < len) return [lm, k + 1, len]; }
 }
-// every 2027 solar date of a lunar month/day. A 30th falls on the 29th in a short month.
-function lunarToSolar(lm, ld) {
+// every 2027 solar date of a lunar month/day (or those in the two months before it). A 30th falls on the 29th in a short month.
+function lunarToSolar(lm, ld, y = YEAR) {
   const out = [];
   for (const [, m, s, len] of LUNAR) {
     if (m !== lm) continue;
     const t = new Date((day(s) + Math.min(ld, len) - 1) * 864e5);
-    if (t.getUTCFullYear() === YEAR) out.push({ md: md(t.getUTCMonth() + 1, t.getUTCDate()), moved: ld > len });
+    if (t.getUTCFullYear() === y && (y === YEAR || t.getUTCMonth() > 9)) out.push({ md: (y === YEAR ? '' : y + '-') + md(t.getUTCMonth() + 1, t.getUTCDate()), moved: ld > len });
   }
   return out;
 }
+// a birthday comes every year, so one in November or December stands in the months before as well, unless it is known to be a single day (once)
+const datesOf = e => e.lunar ? lunarToSolar(...e.lunar).map(x => x.md) : [e.md];
+const earlyOf = e => e.lunar ? lunarToSolar(...e.lunar, YEAR - 1).map(x => x.md) : e.kind === 'birth' && !e.once && /^1[12]-/.test(e.md) ? [`${YEAR - 1}-${e.md}`] : [];
+const allDates = e => [...earlyOf(e), ...datesOf(e)];
 function entriesByDay(entries) {
   const M = {};
-  for (const e of entries) for (const k of e.lunar ? lunarToSolar(...e.lunar).map(x => x.md) : [e.md]) (M[k] = M[k] || []).push(e);
+  for (const e of entries) for (const k of allDates(e)) (M[k] = M[k] || []).push(e);
   for (const k in M) M[k].sort((a, b) => (a.kind === 'birth' ? 0 : 1) - (b.kind === 'birth' ? 0 : 1));
   return M;
 }
 
+const holidayOf = k => k.length > 5 ? BEFORE.holidays[k.slice(5)] : HOLIDAYS[k];
 const churchDays = st => st.faith && st.faith.kind === 'christ' ? CHURCH.filter(c => st.faith.pick.includes(c[0])) : [];
 
 // ---------- QR code (byte mode, error level M, versions 1-6) ----------
@@ -640,7 +659,7 @@ function qr(str) {
 }
 // printed on paper for a year: once a calendar is out, this address must keep working
 const SITE = 'https://henmoogi.github.io/seoul-12/', SITE_LIVE = true;
-const storyLink = (st, m) => `${SITE}s/#${m}${churchDays(st).length ? 'c' : ''}`;
+const storyLink = (st, m) => `${SITE}s/#${early(m) ? monOf(m) - 12 : m}${churchDays(st).length ? 'c' : ''}`;      // 0 is the December before, -1 the November
 
 // ---------- layout ----------
 const RATIO = [0.5, 0.9];
@@ -692,10 +711,10 @@ function makePen() {
 const paper = (W, y0, y1, f) => ({ d: `M0 ${n1(y0)}L${n1(W)} ${n1(y0)}L${n1(W)} ${n1(y1)}L0 ${n1(y1)}Z`, f, s: null, w: 0, r: 0 });
 
 function buildPage(st, m) {
-  const M = metrics(st.size), { W, H, x0, x1, g0, row, cw, u } = M, warn = [], cells = [], { S, ink, add, text, line, rect, disc } = makePen();
+  const mo = monOf(m), yr = yearOf(m), M = metrics(st.size), { W, H, x0, x1, g0, row, cw, u } = M, warn = [], cells = [], { S, ink, add, text, line, rect, disc } = makePen();
 
   // header
-  const num = String(m), big = 47 * u, bear = glyphOf('b', num[0]).xmin / 1000 * big;
+  const num = String(mo), big = 47 * u, bear = glyphOf('b', num[0]).xmin / 1000 * big;
   const nw = text(x0 - bear, g0 - 11 * u, num, big, INK, 'b', 0, -u);
   const wx = x0 - bear + nw + 2.4 * u; const ww = text(wx, g0 - 11 * u, '월', 17 * u, INK, 'b');
   let hx = x1;
@@ -704,31 +723,31 @@ function buildPage(st, m) {
     Q.forEach((r, i) => { for (let j = 0; j < Q.length; j++) if (r[j]) { let k = j; while (r[k + 1]) k++; d += `M${n1(qx + j * e)} ${n1(qy + i * e)}L${n1(qx + (k + 1) * e)} ${n1(qy + i * e)}L${n1(qx + (k + 1) * e)} ${n1(qy + (i + 1) * e)}L${n1(qx + j * e)} ${n1(qy + (i + 1) * e)}Z`; j = k; } });
     add(d, '#000000'); text(qx + side / 2, qy + side + 4.6 * u, '이달의 이야기', 3 * u, GREY, 's', .5); hx = qx - 5 * u;
   }
-  const yw = text(hx, g0 - 22 * u, String(YEAR), 13 * u, INK, 's', 1, .3 * u);
+  const yw = text(hx, g0 - 22 * u, String(yr), 13 * u, INK, 's', 1, .3 * u);
   if (st.name) {
     const room = hx - yw - 5 * u - (wx + ww + 6 * u); let s = 6.2 * u; const t = textWidth(st.name, s, 'b');
     if (t > room) s *= Math.max(.5, room / t);
     if (textWidth(st.name, s, 'b') > room + .1) warn.push('달력 이름이 길어 머리글에 다 들어가지 않습니다.');
     text(hx - yw - 5 * u, g0 - 22 * u, st.name, s, INK, 'b', 1);
   }
-  const last = daysIn(YEAR, m), la = lunarOf(m, 1), lb = lunarOf(m, last);
+  const last = daysIn(yr, mo), la = lunarOf(m, 1), lb = lunarOf(m, last);
   text(hx, g0 - 13.4 * u, `음력 ${la[0]}월 ${la[1]}일부터 ${lb[0]}월 ${lb[1]}일까지`, 4.1 * u, GREY, 'r', 1);
   const mon = st.opt.mon ? 1 : 0, col = w => w === 0 ? RED : w === 6 ? BLUE : INK;
   for (let c = 0; c < 7; c++) { const w = (c + mon) % 7; text(x0 + c * cw + 1.2 * u, g0 - 2.6 * u, WD[w], 5.2 * u, col(w), 'b'); }
   line(x0, g0, x1, g0, INK, .7 * u);
 
   // grid
-  const first = (weekday(YEAR, m, 1) - mon + 7) % 7, rows = Math.floor((first + last - 1) / 7) + 1, E = entriesByDay(st.entries);
+  const first = (weekday(yr, mo, 1) - mon + 7) % 7, rows = Math.floor((first + last - 1) / 7) + 1, E = entriesByDay(st.entries);
   for (let r = 1; r < 6; r++) line(x0, g0 + r * row, x1, g0 + r * row, RULE, .3 * u);
   for (let d = 1; d <= last; d++) {
-    const i = first + d - 1, c = i % 7, r = Math.floor(i / 7), x = x0 + c * cw, y = g0 + r * row, key = md(m, d), w = (c + mon) % 7;
+    const i = first + d - 1, c = i % 7, r = Math.floor(i / 7), x = x0 + c * cw, y = g0 + r * row, key = keyOf(m, d), k5 = md(mo, d), w = (c + mon) % 7;
     if (c && !(r === 0 && c === first)) line(x, y + 2.2 * u, x, y + row - 2.2 * u, RULE, .22 * u);
-    const hol = HOLIDAYS[key], lun = lunarOf(m, d);
+    const hol = holidayOf(key), term = early(m) ? BEFORE.terms[k5] : TERMS[key], lun = lunarOf(m, d);
     const dw = text(x + 1.1 * u, y + 11.3 * u, String(d), 12.2 * u, hol ? RED : col(w), 's', 0, -.3 * u);
     // notes, right side of the cell
     const notes = []; if (hol) notes.push([hol, RED, 's']);
-    for (const c of churchDays(st)) if (c[3] === key && !(c[0] === 'christmas' && hol)) notes.push([c[1], FAITH, 's']);
-    if (st.opt.terms) { if (TERMS[key]) notes.push([TERMS[key], GREY, 's']); if (FOLK[key]) notes.push([FOLK[key], GREY, 's']); }
+    for (const c of churchDays(st)) if ((early(m) ? BEFORE.church[c[0]] : c[3]) === k5 && !(c[0] === 'christmas' && hol)) notes.push([c[1], FAITH, 's']);
+    if (st.opt.terms) { if (term) notes.push([term, GREY, 's']); if (FOLK[key]) notes.push([FOLK[key], GREY, 's']); }
     let base = y + 5.5 * u, lastBase = 0; const xr = x + cw - 1.5 * u, pitch = 4.7 * u;
     const room = () => base - 3.6 * u > y + 11.6 * u ? cw - 2.8 * u : cw - 2.6 * u - dw - 1.6 * u;
     const put = (s, size, color, wt) => { const t = textWidth(s, size, wt); text(xr, base, s, t > room() ? size * room() / t : size, color, wt, 1); lastBase = base; base += pitch; };
@@ -756,7 +775,7 @@ function buildPage(st, m) {
       let yy = top; const z = 4.8 * u * q, padX = 1.7 * u * q;
       list.forEach((e, k) => {
         let l = L[k];
-        if (!l || yy + (2.2 + 4.9 * l.length) * u * q > bot + .3 * u) { warn.push(`${m}월 ${d}일 '${e.text}'이(가) 칸에 다 들어가지 않습니다. 글을 줄여 주세요.`); if (!l) l = [e.text]; }
+        if (!l || yy + (2.2 + 4.9 * l.length) * u * q > bot + .3 * u) { warn.push(`${nameOf(m)} ${d}일 '${e.text}'이(가) 칸에 다 들어가지 않습니다. 글을 줄여 주세요.`); if (!l) l = [e.text]; }
         const h = (2.2 + 4.9 * l.length) * u * q, tw = Math.min(inner - 2 * padX, Math.max(...l.map(s => textWidth(s, z, 'b'))));
         if (e.kind === 'birth') rect(x + 1.2 * u, yy, tw + 2 * padX, h, 1.1 * u, RED);
         else line(x + 1.7 * u, yy + 1.1 * u, x + 1.7 * u, yy + h - 1.1 * u, BLUE, .95 * u);
@@ -776,14 +795,14 @@ function buildPage(st, m) {
     const bx = tx + k * av / nc, by = fy + (13.6 + q * 6.8) * u;
     rect(bx, by - 3 * u, 3 * u, 3 * u, .5 * u, null, GREY, .3 * u); line(bx + 5 * u, by + .2 * u, bx + av / nc - 6 * u, by + .2 * u, RULE, .3 * u);
   }
-  const ny = m === 12 ? YEAR + 1 : YEAR, nm = m % 12 + 1, nf = (weekday(ny, nm, 1) - mon + 7) % 7, nl = daysIn(ny, nm);
+  const ny = mo === 12 ? yr + 1 : yr, nm = mo % 12 + 1, nf = (weekday(ny, nm, 1) - mon + 7) % 7, nl = daysIn(ny, nm);
   const six = Math.floor((nf + nl - 1) / 7) === 5, rp = (six ? 3.66 : 4.2) * u, r0 = (six ? 5.7 : 6.4) * u;
   text(nx, fy + 6.6 * u, `${nm}월`, 5 * u, INK, 'b');
   for (let d = 1; d <= nl; d++) {
-    const c = (nf + d - 1) % 7, w = (c + mon) % 7, h = m === 12 ? HOLIDAYS_2028_01.includes(d) : !!HOLIDAYS[md(nm, d)];
+    const c = (nf + d - 1) % 7, w = (c + mon) % 7, h = ny > YEAR ? HOLIDAYS_2028_01.includes(d) : !!holidayOf((ny < YEAR ? ny + '-' : '') + md(nm, d));
     text(nx + (17.6 + c * 5.9) * u, fy + r0 + Math.floor((nf + d - 1) / 7) * rp, String(d), 3.5 * u, h ? RED : col(w), h ? 'b' : 'r', .5);
   }
-  const nn = NEXT_NOTE[m + 1]; if (nn) { const t = textWidth(nn, 3.6 * u, 's'); text(x1, fy + 28.9 * u, nn, Math.min(3.6 * u, 3.6 * u * 58 * u / t), RED, 's', 1); }
+  const nn = early(m) ? BEFORE.next[nm] : NEXT_NOTE[m + 1]; if (nn) { const t = textWidth(nn, 3.6 * u, 's'); text(x1, fy + 28.9 * u, nn, Math.min(3.6 * u, 3.6 * u * 58 * u / t), RED, 's', 1); }
 
   // picture under the grid, bottom border, small motif in the empty first cells
   const pic = picOf(st, m), art = artOf(pic), G = [], k = M.k, fxx = art ? art.fx : 152.5, headY = g0 - 43.9 * u, nameY = g0 - 33.4 * u;
@@ -800,13 +819,13 @@ function buildPage(st, m) {
     G.push({ k: M.kb / U, x: 0, y: H - 425 * M.kb, S: art.bottom }, hanging(M, pic));
     if (hangTip(M, rimOf(pic)) > keepY) warn.push('스프링 여백이 커서 그림의 중요한 부분이 위 테두리에 가려집니다.');
     if (art.motif && art.motif.shapes) {                  // {where:'first'|'last', w, h (mm), align, shapes in 1/100 mm}
-      const mo = art.motif, lc = (first + last - 1) % 7, area = {
+      const mf = art.motif, lc = (first + last - 1) % 7, area = {
         first: first ? { x: x0, w: first * cw, y: g0 } : null,
         last: rows < 6 && lc < 6 ? { x: x0 + (lc + 1) * cw, w: (6 - lc) * cw, y: g0 + (rows - 1) * row } : null,
-      }, a = area[mo.where] || area[mo.where === 'first' ? 'last' : 'first'];
+      }, a = area[mf.where] || area[mf.where === 'first' ? 'last' : 'first'];
       if (a) {
-        const q = Math.min(u, (a.w - 3 * u) / mo.w, (row - 2 * u) / mo.h), free = a.w - mo.w * q;
-        if (q > .45 * u) G.push({ k: q / U, x: a.x + free * (mo.align === 'left' ? .06 : mo.align === 'right' ? .94 : .5), y: a.y + (row - mo.h * q) / 2, S: mo.shapes });
+        const q = Math.min(u, (a.w - 3 * u) / mf.w, (row - 2 * u) / mf.h), free = a.w - mf.w * q;
+        if (q > .45 * u) G.push({ k: q / U, x: a.x + free * (mf.align === 'left' ? .06 : mf.align === 'right' ? .94 : .5), y: a.y + (row - mf.h * q) / 2, S: mf.shapes });
       }
     }
     if (art.motif === 'magpie-tracks' && first > 1) {
@@ -818,8 +837,8 @@ function buildPage(st, m) {
       }
     }
   } else {
-    const sc = SCENES[m], h = S.length; box(0, M.yb - 6 * u, sc.color); box(H - 14 * M.kb, H, sc.color);
-    text(W / 2, M.yb * .56, `${m}월 그림 자리`, 11 * u, '#FFFFFF', 'b', .5); text(W / 2, M.yb * .56 + 12 * u, sc.name, 6.2 * u, '#FFFFFF', 'b', .5);
+    const sc = SCENES[mo], h = S.length; box(0, M.yb - 6 * u, sc.color); box(H - 14 * M.kb, H, sc.color);
+    text(W / 2, M.yb * .56, `${mo}월 그림 자리`, 11 * u, '#FFFFFF', 'b', .5); text(W / 2, M.yb * .56 + 12 * u, sc.name, 6.2 * u, '#FFFFFF', 'b', .5);
     ink.length -= 2; G.push({ k: 1 / U, x: 0, y: 0, S: back.concat(S.splice(h)) });
   }
   G.push({ k: 1 / U, x: 0, y: 0, S });
@@ -998,7 +1017,7 @@ async function toPDF(pages, title, tick) {
   return new Blob(parts, { type: 'application/pdf' });
 }
 
-// Reads calendar export files (.ics, or the .zip Google makes) on this device and lists what falls in 2027. Nothing is sent anywhere.
+// Reads calendar export files (.ics, or the .zip Google makes) on this device and lists what falls in 2027 or in the two months before it. Nothing is sent anywhere.
 function unzip(b) {                                       // [{name, bytes}] of a zip file
   const v = new DataView(b.buffer, b.byteOffset, b.byteLength); let e = b.length - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw Error('zip');
   const out = []; let p = v.getUint32(e + 16, true);
@@ -1052,9 +1071,10 @@ function occurs(e, lo, hi) {                              // days in [lo, hi] on
   return [...new Set(out.concat(e.add))].filter(n => n !== null && n >= lo && n <= hi && !e.ex.includes(n)).sort((a, b) => a - b);
 }
 const printable = s => [...String(s).normalize('NFC')].filter(c => c === ' ' || FONT.b.has(c)).join('').replace(/\s+/g, ' ').trim();
-// one row per event: {text, days, kind, every, cal}. bad = events whose repeat rule could not be read
+// one row per event: {text, days, kind, every, cal, twice}. bad = events whose repeat rule could not be read. twice: a birthday that comes in both Decembers (or Novembers) is kept as one day
+const icsKey = n => { const s = isoDay(n); return +s.slice(0, 4) === YEAR ? s.slice(5) : s; };
 function listICS(files) {
-  const lo = Date.UTC(YEAR, 0, 1) / 864e5, hi = Date.UTC(YEAR, 11, 31) / 864e5, rows = []; let bad = 0;
+  const lo = Date.UTC(YEAR - 1, 10, 1) / 864e5, hi = Date.UTC(YEAR, 11, 31) / 864e5, rows = []; let bad = 0;
   for (const text of files) {
     const { cal, ev } = readICS(text), moved = {}; for (const e of ev) if (e.rid !== undefined && e.rid !== null) (moved[e.uid] = moved[e.uid] || []).push(e.rid);
     for (const e of ev) {
@@ -1062,11 +1082,12 @@ function listICS(files) {
       const d = occurs(e, lo, hi), name = printable(e.title || '').slice(0, 30); if (d === null) { bad++; continue; } if (!d.length || !name) continue;
       const len = e.e ? e.e - e.s - (e.midnight ? 1 : 0) : 0, end = len > 0 && d.length === 1 ? isoDay(d[0] + len) : '', tail = end ? `(${+end.slice(5, 7)}/${+end.slice(8)}까지)` : '';
       const birth = /생일|생신|기념일|제사|기일|추도|birthday|anniversary/i.test(e.title);
-      rows.push({ text: name.slice(0, 30 - tail.length) + tail, days: d.map(n => isoDay(n).slice(5)), kind: birth ? 'birth' : 'event', every: e.rule ? { YEARLY: '해마다', MONTHLY: '달마다', WEEKLY: '주마다', DAILY: '날마다' }[e.rule.FREQ] : '', cal });
+      const all = d.map(icsKey), twice = birth ? all.filter(k => all.includes(`${YEAR - 1}-${k}`)) : [];
+      rows.push({ text: name.slice(0, 30 - tail.length) + tail, days: all.filter(k => !twice.includes(k.slice(5))), twice, kind: birth ? 'birth' : 'event', every: e.rule ? { YEARLY: '해마다', MONTHLY: '달마다', WEEKLY: '주마다', DAILY: '날마다' }[e.rule.FREQ] : '', cal });
     }
   }
-  const seen = new Set(), list = rows.filter(r => { const k = r.text + r.days.join(); return !seen.has(k) && seen.add(k); }).sort((a, b) => a.days[0] < b.days[0] ? -1 : a.days[0] > b.days[0] ? 1 : 0);
-  return { list, bad };
+  const seen = new Set(), list = rows.filter(r => { const k = r.text + r.days.join(); return !seen.has(k) && seen.add(k); }), at = r => r.days.find(k => k.length === 5) || r.days[0];      // the year first, what was only in the months before it last
+  return { list: list.sort((a, b) => at(a) < at(b) ? -1 : at(a) > at(b) ? 1 : 0), bad };
 }
 // a pasted list, one day per line, as an AI or a person writes it: "생일 | 음력 08-20 | 할머니 생신", "10월 2일 결혼기념일", table rows, bullets.
 // Returns rows like listICS plus what could not be used. Lines without a date are talk and are passed over
@@ -1081,8 +1102,8 @@ function parseList(text) {
     const R = /^\s*(?:\([^)]*\))?\s*(?:~|∼|〜|부터)\s*(?:\d{4}\s*[-.\/년]\s*)?(?:(\d{1,2})\s*[-.\/월]\s*)?(\d{1,2})\s*일?\s*(?:까지)?/.exec(z);
     if (R) { z = z.slice(R[0].length); const em = +(R[1] || m), ed = +R[2]; if (!moon && em <= 12 && ed <= 31 && (em !== m || ed !== d)) tail = `(${em}/${ed}까지)`; }
     const parts = (a + '|' + z).split(/[|\t]/).map(t => t.replace(/음력|양력|\(음\)|\((?:일|월|화|수|목|금|토)(?:요일)?\)/g, ' ').replace(/(^|\s)음(?=\s|$)/g, ' ').replace(/^[\s:,.\-~]+|[\s:,\-~]+$/g, '')).filter(Boolean), names = parts.filter(t => !WORD.test(t));
-    const name = printable((names.length ? names : parts.filter(t => !/^(일정|행사|구분|종류|날짜|이름|내용)$/.test(t))).join(' ')).slice(0, 30 - tail.length), ok = m >= 1 && m <= 12 && d >= 1 && d <= (moon ? 30 : daysIn(YEAR, m)), days = !ok ? [] : moon ? lunarToSolar(m, d).map(x => x.md) : [md(m, d)];
-    if (y !== YEAR || !days.length || !name || (!cells && name.length > 24)) { bad.push(raw.trim().slice(0, 70)); continue; }
+    const name = printable((names.length ? names : parts.filter(t => !/^(일정|행사|구분|종류|날짜|이름|내용)$/.test(t))).join(' ')).slice(0, 30 - tail.length), at = y === YEAR ? m : y === YEAR - 1 && m > 10 && !moon ? 100 + m : 0, ok = at && m >= 1 && m <= 12 && d >= 1 && d <= (moon ? 30 : daysIn(y, m)), days = !ok ? [] : moon ? lunarToSolar(m, d).map(x => x.md) : [keyOf(at, d)];
+    if (!days.length || !name || (!cells && name.length > 24)) { bad.push(raw.trim().slice(0, 70)); continue; }
     const birth = /생일|생신|기념일|제사|기일|추도/.test(s), k = name + days.join(); if (seen.has(k)) continue; seen.add(k);
     list.push({ text: name + tail, days, kind: birth ? 'birth' : 'event', every: moon ? `음력 ${m}월 ${d}일` : '', cal: '', pick: !/[?？]/.test(s), ...(moon ? { lunar: [m, d] } : {}) });
   }
@@ -1093,7 +1114,7 @@ function parseList(text) {
 // A photo never leaves the device. It is made smaller once (which also drops where and when it was taken), kept in this browser's IndexedDB,
 // and cut to the picture's place: full width under the top border, its lower edge melting into the paper behind the month's numeral.
 const MINE = new Map(), MY_PLACE = { month: { w: 2752, h: 1536, foot: .93, fade: .15 }, cover: { w: 1792, h: 2400, foot: .8, fade: .16 } };
-const myId = m => 'my' + pad(m), placeOf = m => m ? MY_PLACE.month : MY_PLACE.cover, isMine = id => /^my\d\d$/.test(id || '');
+const myId = m => 'my' + pad(m), placeOf = m => m ? MY_PLACE.month : MY_PLACE.cover, isMine = id => /^my\d\d\d?$/.test(id || '');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), blobOf = (c, q) => new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(Error('그림')), 'image/jpeg', q));
 async function b64of(buf) { const b = new Uint8Array(buf); let s = ''; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768)); return btoa(s); }
 
@@ -1162,10 +1183,10 @@ function myWords(p) {
 }
 // the last place in the row of pictures: empty until a photo is put there
 function myTile() {
-  const b = el('button', { type: 'button', className: 'mine', onclick: () => $('myFile').click() }, el('i', { textContent: '+' }), el('span', { textContent: '내 사진 넣기' }), el('small', { textContent: '사진첩에서 고르기' })); b.setAttribute('aria-label', `${cur ? cur + '월' : '표지'}에 내 사진 넣기`); return b;
+  const b = el('button', { type: 'button', className: 'mine', onclick: () => $('myFile').click() }, el('i', { textContent: '+' }), el('span', { textContent: '내 사진 넣기' }), el('small', { textContent: '사진첩에서 고르기' })); b.setAttribute('aria-label', `${nameOf(cur)}에 내 사진 넣기`); return b;
 }
 function myBox() {
-  const m = cur, p = m <= 12 ? MINE.get(m) : null, on = !!p && st.art.pick[m] === myId(m); $('myBox').hidden = m > 12; $('mySet').hidden = !on;
+  const m = cur, p = hasPic(m) ? MINE.get(m) : null, on = !!p && st.art.pick[m] === myId(m); $('myBox').hidden = !hasPic(m); $('mySet').hidden = !on;
   if (mySaid && mySaid.m !== m) mySaid = null;
   if (!on) { if (!myWait) { $('myOut').textContent = mySaid ? mySaid.t : ''; $('myOut').classList.toggle('bad', !!mySaid); } return; }
   const F = placeOf(m); $('myView').style.aspectRatio = `${F.w} / ${F.h}`; myMove(p);
@@ -1177,7 +1198,7 @@ async function myLoad() {
 async function myPack() { const o = {}; for (const [m, p] of MINE) o[m] = { w: p.w, h: p.h, z: p.z, x: p.x, y: p.y, jpg: await b64of(p.src) }; return o; }
 async function myUnpack(o) {
   let n = 0; if (!o || typeof o !== 'object') return n;
-  for (let m = 0; m <= 12; m++) {
+  for (const m of [...Array(13).keys(), ...BEFORE_PAGES]) {
     const q = o[m], num = v => typeof v === 'number' && isFinite(v); if (!q || typeof q.jpg !== 'string' || !q.jpg.startsWith('/9j/') || q.jpg.length > 2e7) continue;
     try { const src = b64bytes(q.jpg).buffer, img = await myImage({ m, src }), p = { m, src, w: img.naturalWidth, h: img.naturalHeight, z: num(q.z) ? q.z : 1, x: num(q.x) ? q.x : .5, y: num(q.y) ? q.y : .5 }; await myCut(p); myPool(p); await mySave(p); n++; } catch (e) { /* a broken photo is left out, the rest comes in */ }
   }
@@ -1208,12 +1229,12 @@ const PRESET = {
   publogL: { w: 388, h: 544, bleed: 3, spring: 20, label: '퍼블로그 라지' },
 };
 const fresh = () => ({ v: 2, name: '우리 집 달력', size: { preset: 'A3', w: 297, h: 420, bleed: 3, spring: 20 }, opt: { mon: false, lunar: 'half', terms: true, qr: SITE_LIVE }, faith: { kind: 'none', pick: CHURCH.map(c => c[0]) }, art: { set: 'kr', look: POOL.some(q => lookOf(q) === 'monet') ? 'monet' : 'print', pick: {} }, entries: [] });
-let st = fresh(), cur = 1, zoomed = false, guides = false, kind = 'event', allMonths = false, addTerms = true, addFaith = true, dlgKey = '', artKey = '', page = null, canStore = true;
+let st = fresh(), cur = 1, zoomed = false, guides = false, kind = 'event', allMonths = false, addTerms = true, addFaith = true, addBefore = false, dlgKey = '', artKey = '', page = null, canStore = true;
 
-const HELP = 15, TABS = [0, TERM_PAGE, FAITH_PAGE, HELP, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], TAB_NAME = { 0: '표지', [TERM_PAGE]: '절기', [FAITH_PAGE]: '종교', [HELP]: '사용법' };
-const bookPages = () => [0, ...(addTerms ? [TERM_PAGE] : []), ...(addFaith && churchDays(st).length ? [FAITH_PAGE] : []), 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const HELP = 15, TABS = [0, TERM_PAGE, FAITH_PAGE, HELP, ...BEFORE_PAGES, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], TAB_NAME = { 0: '표지', [TERM_PAGE]: '절기', [FAITH_PAGE]: '종교', [HELP]: '사용법' }, tabName = p => TAB_NAME[p] || nameOf(p);
+const bookPages = () => [0, ...(addTerms ? [TERM_PAGE] : []), ...(addFaith && churchDays(st).length ? [FAITH_PAGE] : []), ...(addBefore ? BEFORE_PAGES : []), 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
-const when = k => { const [m, d] = k.split('-').map(Number); return `${m}월 ${d}일(${WD[weekday(YEAR, m, d)]})`; };
+const when = k => { const p = pageOf(k), d = +k.slice(-2); return `${nameOf(p)} ${d}일(${WD[weekday(yearOf(p), monOf(p), d)]})`; };
 const clean = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
 
 // what may come in from a file or from this device's storage
@@ -1228,12 +1249,15 @@ function accept(o) {
   const f = o.faith || {}; if (f.kind === 'christ') s.faith.kind = 'christ'; if (Array.isArray(f.pick)) s.faith.pick = CHURCH.map(c => c[0]).filter(i => f.pick.includes(i));
   const a = o.art || {}; if (SETS.some(q => q[0] === a.set) && POOL.some(q => q.set === a.set)) s.art.set = a.set;
   if (LOOKS.some(q => q[0] === a.look)) s.art.look = a.look; else if (o.art) s.art.look = 'print';
-  if (a.pick && typeof a.pick === 'object') { for (const q of POOL) if (a.pick[q.page] === q.id) s.art.pick[q.page] = q.id; for (let m = 0; m <= 12; m++) if (a.pick[m] === myId(m)) s.art.pick[m] = myId(m); }
+  if (a.pick && typeof a.pick === 'object') { for (const q of POOL) if (a.pick[q.page] === q.id) s.art.pick[q.page] = q.id; for (const p of BEFORE_PAGES) if (POOL.some(q => q.id === a.pick[p] && q.page === monOf(p))) s.art.pick[p] = a.pick[p]; for (const m of [...Array(13).keys(), ...BEFORE_PAGES]) if (a.pick[m] === myId(m)) s.art.pick[m] = myId(m); }
   if (!Array.isArray(o.entries)) throw Error('형식');
   for (const e of o.entries.slice(0, 2000)) {
     const text = clean(e && e.text).slice(0, 30), k = e && e.kind === 'birth' ? 'birth' : 'event'; if (!text) continue;
     if (Array.isArray(e.lunar) && e.lunar[0] >= 1 && e.lunar[0] <= 12 && e.lunar[1] >= 1 && e.lunar[1] <= 30) s.entries.push({ text, kind: k, lunar: [e.lunar[0] | 0, e.lunar[1] | 0] });
-    else if (/^\d\d-\d\d$/.test(e.md)) { const [m, d] = e.md.split('-').map(Number); if (m >= 1 && m <= 12 && d >= 1 && d <= daysIn(YEAR, m)) s.entries.push({ text, kind: k, md: e.md }); }
+    else if (/^(\d{4}-)?\d\d-\d\d$/.test(e.md)) {
+      const p = pageOf(e.md), m = monOf(p), d = +e.md.slice(-2); if (early(p) && !(BEFORE_PAGES.includes(p) && +e.md.slice(0, 4) === YEAR - 1)) continue;
+      if (m >= 1 && m <= 12 && d >= 1 && d <= daysIn(yearOf(p), m)) s.entries.push({ text, kind: k, md: e.md, ...(e.once === true ? { once: true } : {}) });
+    }
   }
   return s;
 }
@@ -1266,10 +1290,10 @@ async function flatten() {
 }
 
 function draw() {
-  const at = cur === HELP ? 1 : cur, pic = at <= 12 ? picOf(st, at) : null, low = !!pic && !!artOf(pic).low; page = buildAny(st, at);
+  const at = cur === HELP ? 1 : cur, pic = hasPic(at) ? picOf(st, at) : null, low = !!pic && !!artOf(pic).low; page = buildAny(st, at);
   if (low) getPics([at]).then(ok => { if (ok) draw(); });
   const g = x => { const s = toSVG({ ...page, groups: x }); return s.slice(s.indexOf('>') + 1, -6); };
-  const z = st.size, head = cur > 12 && cur !== HELP ? picOf(st, 0) : null, key = [cur, pic ? pic.id + low + (pic.rev || '') : '', cur && !(pic && pic.mine) ? '' : st.art.set + st.art.look, z.w, z.h, z.bleed, z.spring, head ? head.id + JSON.stringify(st.faith) : ''].join('|'), last = page.groups.slice(-1), box = $('art');
+  const z = st.size, head = !hasPic(cur) && cur !== HELP ? picOf(st, 0) : null, key = [cur, pic ? pic.id + low + (pic.rev || '') : '', cur && !(pic && pic.mine) ? '' : st.art.set + st.art.look, z.w, z.h, z.bleed, z.spring, head ? head.id + JSON.stringify(st.faith) : ''].join('|'), last = page.groups.slice(-1), box = $('art');
   if (key !== artKey) {
     box.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${num3(page.W)} ${num3(page.H)}" aria-hidden="true"><g>${g(page.groups.slice(0, -1))}</g><g></g><g></g><g></g></svg>`;
     artKey = key; $('scroll').style.setProperty('--ratio', page.W / page.H);
@@ -1280,7 +1304,7 @@ function draw() {
     `<rect x="${m.x0}" y="${b + z.spring}" width="${m.x1 - m.x0}" height="${m.g1 - b - z.spring}" fill="none" stroke="#1b8a5a" stroke-width="${w}"/>` : '';
   const E = entriesByDay(st.entries); const pc = (v, t) => (v / t * 100).toFixed(3) + '%';
   $('hits').replaceChildren(...(cur === HELP ? [] : page.cells).map(c => {
-    const [lm, ld] = lunarOf(cur, c.d), names = (E[c.key] || []).map(e => e.text), h = HOLIDAYS[c.key];
+    const [lm, ld] = lunarOf(cur, c.d), names = (E[c.key] || []).map(e => e.text), h = holidayOf(c.key);
     const n = el('button', { type: 'button', onclick: () => openDay(c.key) });
     n.setAttribute('aria-label', [when(c.key), `음력 ${lm}월 ${ld}일`, h && h.replace('|', ' '), ...names].filter(Boolean).join(', '));
     n.style.cssText = `left:${pc(c.x, page.W)};top:${pc(c.y, page.H)};width:${pc(c.w, page.W)};height:${pc(c.h, page.H)}`; return n;
@@ -1292,14 +1316,13 @@ function draw() {
   $('scroll').hidden = off; $('zoom').parentNode.hidden = off; flatten(); faithBox(); reading(); artBox(); myBox();
   lists(); sizeText(); pdfText();
 }
-const datesOf = e => e.lunar ? lunarToSolar(...e.lunar).map(x => x.md) : [e.md];
 function rowOf(e, sub) {
   const drop = el('button', { type: 'button', textContent: '지우기', onclick: () => { st.entries.splice(st.entries.indexOf(e), 1); change(); if (dlgKey) dayList(); } });
   drop.setAttribute('aria-label', `${e.text} 지우기`);
   return el('li', {}, el('i', { className: e.kind === 'birth' ? 'kB' : 'kE' }), el('div', {}, e.text, ...(sub ? [el('div', { className: 'when', textContent: sub })] : [])), drop);
 }
 function lists() {                                        // one row per entry: a lunar birthday may stand on two dates
-  const rows = st.entries.map(e => [e, datesOf(e)]).sort((a, b) => (a[1][0] || '99') < (b[1][0] || '99') ? -1 : 1);
+  const rows = st.entries.map(e => [e, datesOf(e)]).sort((a, b) => isoOf(a[1][0] || '99') < isoOf(b[1][0] || '99') ? -1 : 1);
   $('cnt').textContent = rows.length ? `${rows.length}건` : '';
   $('list').replaceChildren(...(rows.length ? rows.map(([e, d]) => rowOf(e, d.map(when).join(', ') + (e.lunar ? ` · 음력 ${e.lunar[0]}월 ${e.lunar[1]}일` : ''))) : [el('li', { className: 'empty', textContent: '아직 없습니다. 달력의 날짜를 누르거나 음력 생일을 넣어 보세요.' })]));
   $('saveState').textContent = canStore ? '이 기기의 이 브라우저에 자동으로 남습니다. 다른 기기로 옮기거나 보관하려면 파일로 저장하세요.' + (MINE.size ? ' 내 사진도 파일에 함께 담깁니다.' : '') : '이 화면에서는 자동 저장이 되지 않습니다. 닫기 전에 파일로 저장하세요.';
@@ -1310,7 +1333,7 @@ function change() { keep(); draw(); }
 const PIC_URL = 'p/';                               // empty in the single-file edition, which carries every picture inside
 let picBad = '';
 async function getPics(ms, tick) {
-  const L = [...new Set(ms.filter(m => m <= 12).map(m => picOf(st, m)).filter(q => q && artOf(q).low))]; let n = 0;
+  const L = [...new Set(ms.filter(hasPic).map(m => picOf(st, m)).filter(q => q && artOf(q).low))]; let n = 0;
   for (const q of L) {
     if (tick) tick(++n, L.length);
     try {
@@ -1321,7 +1344,7 @@ async function getPics(ms, tick) {
   return true;
 }
 function artBox() {
-  const L = cur <= 12 ? picsFor(cur).filter(q => q.mine || lookOf(q) === st.art.look || q === picOf(st, cur)).sort((a, b) => !!a.mine - !!b.mine) : [], now = cur <= 12 ? picOf(st, cur) : null, mixed = Object.values(st.art.pick).filter(q => !isMine(q)).length;
+  const L = hasPic(cur) ? picsFor(cur).filter(q => q.mine || lookOf(q) === st.art.look || q === picOf(st, cur)).sort((a, b) => !!a.mine - !!b.mine) : [], now = hasPic(cur) ? picOf(st, cur) : null, mixed = Object.values(st.art.pick).filter(q => !isMine(q)).length;
   $('aSets').replaceChildren(...SETS.filter(s => POOL.some(q => q.set === s[0])).map(s => {
     const b = el('button', { type: 'button', textContent: s[1], onclick: () => { st.art = { set: s[0], look: st.art.look, pick: Object.fromEntries(Object.entries(st.art.pick).filter(q => isMine(q[1]))) }; change(); $('aSets').querySelector('[aria-checked=true]').focus(); } });
     b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', st.art.set === s[0]); return b;
@@ -1333,14 +1356,14 @@ function artBox() {
       st.art.look = l[0]; change(); $('aLooks').querySelector('[aria-checked=true]').focus();
     } }); b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', st.art.look === l[0]); return b;
   }));
-  $('aHint').textContent = picBad || (L.length ? `${cur ? cur + '월' : '표지'} 그림을 바꾸려면 아래에서 고르세요.` : '달이나 표지를 고르면 그림을 하나씩 바꿀 수 있습니다.') + (mixed ? ` 따로 고른 그림이 ${mixed}장 있고, 위에서 한 벌을 다시 누르면 모두 그 벌로 돌아갑니다.` : ''); $('aHint').classList.toggle('bad', !!picBad);
+  $('aHint').textContent = picBad || (L.length ? `${nameOf(cur)} 그림을 바꾸려면 아래에서 고르세요.` : '달이나 표지를 고르면 그림을 하나씩 바꿀 수 있습니다.') + (mixed ? ` 따로 고른 그림이 ${mixed}장 있고, 위에서 한 벌을 다시 누르면 모두 그 벌로 돌아갑니다.` : ''); $('aHint').classList.toggle('bad', !!picBad);
   $('aPics').replaceChildren(...L.map(q => {
     const b = el('button', { type: 'button', onclick: () => {
       const d = picOf({ art: { ...st.art, pick: {} } }, cur); if (d === q) delete st.art.pick[cur]; else st.art.pick[cur] = q.id;
       picBad = ''; change(); const n = $('aPics').querySelector('[aria-pressed=true]'); if (n) n.focus();
     } }, el('img', { src: q.thumb, alt: '', width: q.w, height: q.h }), el('span', { textContent: q.name }), el('small', { textContent: q.mine ? '이 기기의 사진' : SETS.find(s => s[0] === q.set)[1] }));
     b.setAttribute('aria-pressed', q === now); return b;
-  }), ...(cur <= 12 && !MINE.has(cur) ? [myTile()] : []));
+  }), ...(hasPic(cur) && !MINE.has(cur) ? [myTile()] : []));
 }
 
 // religion tab: what to show on the calendar, and the same stories as readable text
@@ -1358,9 +1381,9 @@ function faithBox() {
 // calendar files: read here, pick, add
 let found = [];
 function showFound(bad, said) {
-  const has = new Set(st.entries.flatMap(e => datesOf(e).map(k => k + e.text))), many = new Set(found.map(r => r.cal)).size > 1;
+  const has = new Set(st.entries.flatMap(e => allDates(e).map(k => k + e.text))), many = new Set(found.map(r => r.cal)).size > 1;
   $('icsBox').hidden = !found.length; $('icsOut').classList.remove('bad');
-  $('icsOut').textContent = said || (found.length ? `2027년 일정 ${found.length}건을 찾았습니다. 해마다 반복되는 생일과 기념일은 미리 골라 두었습니다.${bad ? ` 반복 규칙이 복잡한 ${bad}건은 읽지 못했으니 직접 넣어 주세요.` : ''}` : `파일은 읽었지만 2027년 일정이 없습니다.${bad ? ` 반복 규칙이 복잡한 ${bad}건은 읽지 못했습니다.` : ''}`);
+  $('icsOut').textContent = said || (found.length ? `2026년 11월부터 2027년 12월까지 일정 ${found.length}건을 찾았습니다. 해마다 반복되는 생일과 기념일은 미리 골라 두었습니다.${bad ? ` 반복 규칙이 복잡한 ${bad}건은 읽지 못했으니 직접 넣어 주세요.` : ''}` : `파일은 읽었지만 2026년 11월부터 2027년 12월까지 일정이 없습니다.${bad ? ` 반복 규칙이 복잡한 ${bad}건은 읽지 못했습니다.` : ''}`);
   $('icsList').replaceChildren(...found.map(r => {
     const old = r.days.every(k => has.has(k + r.text)), i = el('input', { type: 'checkbox', checked: !old && (!!r.pick || (r.kind === 'birth' && r.every === '해마다')), disabled: old, onchange: countFound }); r.box = i;
     const at = r.days.length > 2 ? `${when(r.days[0])}부터 ${r.days.length}번` : r.days.map(when).join(', ');
@@ -1382,9 +1405,12 @@ async function openCalendar(f) {
   } catch (e) { o.classList.add('bad'); o.textContent = '캘린더에서 내보낸 ics나 zip 파일이 아닙니다. 달력은 그대로 두었습니다.'; }
 }
 function addFound() {
-  const has = new Set(st.entries.flatMap(e => datesOf(e).map(k => k + e.text))); let n = 0, first = '99';
-  for (const r of found) if (r.box.checked && r.lunar) { st.entries.push({ text: r.text, kind: r.kind, lunar: r.lunar }); n++; if (r.days[0] < first) first = r.days[0]; } else if (r.box.checked) for (const k of r.days) if (!has.has(k + r.text)) { st.entries.push({ text: r.text, kind: r.kind, md: k }); n++; if (k < first) first = k; }
-  found = []; $('icsBox').hidden = true; if (n) cur = +first.slice(0, 2); change(); $('icsOut').textContent = ''; $('lead').textContent = `${n}건을 넣었습니다. 다른 달도 눌러 확인해 보세요.`; scrollTo(0, 0);
+  const has = new Set(st.entries.flatMap(e => allDates(e).map(k => k + e.text))); let n = 0, first = '99';      // '2026-12-24' sorts after every day of the year, so the year's own months open first
+  for (const r of found) if (r.box.checked && r.lunar) { st.entries.push({ text: r.text, kind: r.kind, lunar: r.lunar }); n++; if (r.days[0] < first) first = r.days[0]; } else if (r.box.checked) for (const k of r.days) if (!has.has(k + r.text)) {
+    const once = r.kind === 'birth' && r.twice && /^1[12]-/.test(k) && !r.twice.includes(k);                       // a birthday written down for one year only is not carried to the other
+    st.entries.push({ text: r.text, kind: r.kind, md: k, ...(once ? { once } : {}) }); n++; if (k < first) first = k;
+  }
+  found = []; $('icsBox').hidden = true; if (n) cur = pageOf(first); change(); $('icsOut').textContent = ''; $('lead').textContent = `${n}건을 넣었습니다. 다른 달도 눌러 확인해 보세요.`; scrollTo(0, 0);
 }
 function reading() {
   const box = $('read'); box.hidden = cur !== TERM_PAGE; if (box.hidden || box.childNodes.length) return;
@@ -1396,13 +1422,13 @@ function reading() {
 function dayList() {
   const L = entriesByDay(st.entries)[dlgKey] || [];
   $('dList').replaceChildren(...L.map(e => {
-    const other = datesOf(e).filter(k => k !== dlgKey).map(when).join(', ');
-    return rowOf(e, e.lunar ? `음력 ${e.lunar[0]}월 ${e.lunar[1]}일${other ? `. 지우면 ${other}에서도 함께 지워집니다.` : ''}` : '');
+    const other = allDates(e).filter(k => k !== dlgKey).map(when).join(', '), also = other ? `지우면 ${other}에서도 함께 지워집니다.` : '';
+    return rowOf(e, e.lunar ? `음력 ${e.lunar[0]}월 ${e.lunar[1]}일${also && '. ' + also}` : also);
   }));
 }
 function openDay(k) {
-  dlgKey = k; const [m, d] = k.split('-').map(Number), [lm, ld] = lunarOf(m, d);
-  $('dTitle').textContent = `${m}월 ${d}일 ${WD[weekday(YEAR, m, d)]}요일, 음력 ${lm}월 ${ld}일`;
+  dlgKey = k; const p = pageOf(k), d = +k.slice(-2), [lm, ld] = lunarOf(p, d);
+  $('dTitle').textContent = `${nameOf(p)} ${d}일 ${WD[weekday(yearOf(p), monOf(p), d)]}요일, 음력 ${lm}월 ${ld}일`;
   $('dText').value = ''; $('dHint').textContent = ''; dayList(); $('dlg').showModal();
 }
 function setKind(k) { kind = k; $('kE').setAttribute('aria-checked', k === 'event'); $('kB').setAttribute('aria-checked', k === 'birth'); }
@@ -1413,8 +1439,8 @@ function refuse(node, s) {
 
 // lunar birthday
 function lunarHint() {
-  const r = lunarToSolar(+$('lM').value, +$('lD').value), o = $('lOut'); o.classList.remove('bad');
-  o.textContent = r.length ? `2027년에는 ${r.map(x => when(x.md)).join(', ')}입니다.${r.length > 1 ? ' 한 해에 두 번 들어 둘 다 표시합니다.' : ''}${r.some(x => x.moved) ? ' 그달은 29일까지라 마지막 날에 맞췄습니다.' : ''}` : '2027년 안에는 이 음력 날짜가 없습니다.';
+  const r = lunarToSolar(+$('lM').value, +$('lD').value), was = lunarToSolar(+$('lM').value, +$('lD').value, YEAR - 1), o = $('lOut'); o.classList.remove('bad');
+  o.textContent = r.length ? `2027년에는 ${r.map(x => when(x.md)).join(', ')}입니다.${r.length > 1 ? ' 한 해에 두 번 들어 둘 다 표시합니다.' : ''}${r.some(x => x.moved) ? ' 그달은 29일까지라 마지막 날에 맞췄습니다.' : ''}${was.length ? ` ${was.map(x => when(x.md)).join(', ')}에도 표시합니다.` : ''}` : '2027년 안에는 이 음력 날짜가 없습니다.';
   return r;
 }
 
@@ -1445,25 +1471,25 @@ async function give(blob, name, box, label) {
 }
 function pdfText() {
   orderText();
-  const B = bookPages(), none = B.filter(m => m <= 12 && !picOf(st, m)).length, f = churchDays(st).length; $('pages').hidden = !allMonths; $('addFaith').parentNode.hidden = !f; $('pdf').disabled = !allMonths && cur === HELP;
+  const B = bookPages(), none = B.filter(m => hasPic(m) && !picOf(st, m)).length, f = churchDays(st).length; $('pages').hidden = !allMonths; $('addFaith').parentNode.hidden = !f; $('pdf').disabled = !allMonths && cur === HELP;
   $('pdfHint').textContent = allMonths ? `모두 ${B.length}쪽입니다.${none ? ` 아직 그림이 없는 ${none}쪽은 그림 자리만 표시됩니다.` : ''}${B.length > 13 ? ' 인쇄소에서는 13장이 기본인 곳이 많아, 장수가 늘면 값이 달라질 수 있습니다.' : ''}`
-    : cur === HELP ? '위에서 달이나 표지를 고르면 그 쪽을 만들 수 있습니다.' : `${TAB_NAME[cur] || cur + '월'} 한 쪽을 만듭니다.${cur <= 12 && !picOf(st, cur) ? ' 아직 그림 자리만 있습니다.' : ''}`;
+    : cur === HELP ? '위에서 달이나 표지를 고르면 그 쪽을 만들 수 있습니다.' : `${tabName(cur)} 한 쪽을 만듭니다.${hasPic(cur) && !picOf(st, cur) ? ' 아직 그림 자리만 있습니다.' : ''}`;
 }
 // print shop: options and prices read from the shop's own page on the date below
 const SHOP = { url: 'https://www.redprinting.co.kr/ko/product/item/PR/PRCLWAL', base: 13, price: 16390, more: 660, ship: 3500, seen: '2026년 12월 24일' };
 function orderText() {
-  const n = bookPages().length, ok = st.size.preset === 'red', none = bookPages().filter(m => m <= 12 && !picOf(st, m)).length, won = v => v.toLocaleString('ko-KR') + '원';
+  const n = bookPages().length, ok = st.size.preset === 'red', none = bookPages().filter(m => hasPic(m) && !picOf(st, m)).length, won = v => v.toLocaleString('ko-KR') + '원';
   $('oSize').disabled = ok; $('oSize').textContent = ok ? '맞춰져 있습니다' : '레드프린팅 A3로 맞추기'; $('oPdf').disabled = !ok; $('oPages').textContent = `모두 ${n}쪽입니다. 넣을 쪽은 '인쇄용 PDF'의 '표지와 열두 달'에서 고릅니다.`; $('oCount').textContent = `${n}장`;
   $('oNow').textContent = none ? `아직 그림이 없는 쪽이 ${none}쪽 있습니다. 그림이 다 들어간 뒤에 주문하세요.` : '차례대로 하면 됩니다.'; $('oNow').classList.toggle('bad', !!none);
   $('oPrice').textContent = `${SHOP.seen}에 본 값은 ${n}장 1부 ${won(SHOP.price + SHOP.more * (n - SHOP.base))}, 배송비 ${won(SHOP.ship)}입니다. 지금 값은 주문 쪽에서 확인하세요.`;
 }
 async function makePDF(ms, b, out) {
-  const z = st.size; b.disabled = true;
+  const z = st.size, one = ms.length > 1 ? 0 : ms[0], y = yearOf(one); b.disabled = true;
   try {
     if (!await getPics(ms, (i, n) => { out.textContent = `그림 받는 중 ${i}/${n}`; })) throw Error('그림을 받지 못함, 인터넷 연결을 확인하세요');
-    const blob = await toPDF(ms.map(m => () => buildAny(st, m)), `${st.name || '달력'} 2027`, async (i, n) => { out.textContent = `만드는 중 ${i}/${n}`; await new Promise(r => setTimeout(r)); });
+    const blob = await toPDF(ms.map(m => () => buildAny(st, m)), `${st.name || '달력'} ${y}`, async (i, n) => { out.textContent = `만드는 중 ${i}/${n}`; await new Promise(r => setTimeout(r)); });
     const nm = z.preset === 'free' ? `${z.w}x${z.h}` : PRESET[z.preset].label.replace(' ', '');
-    await give(blob, `${SETS.find(s => s[0] === st.art.set)[2].replace(/ /g, '')}_2027${ms.length > 1 ? '' : '-' + (TAB_NAME[ms[0]] || pad(ms[0]))}_${nm}.pdf`, out, `PDF 저장 (${(blob.size / 1048576).toFixed(1)}MB)`);
+    await give(blob, `${SETS.find(s => s[0] === st.art.set)[2].replace(/ /g, '')}_${y}${ms.length > 1 ? '' : '-' + (TAB_NAME[one] || pad(monOf(one)))}_${nm}.pdf`, out, `PDF 저장 (${(blob.size / 1048576).toFixed(1)}MB)`);
   } catch (e) { out.replaceChildren(el('p', { className: 'hint bad', textContent: `PDF를 만들지 못했습니다(${e.message}). 화면을 새로 연 뒤 다시 해 보세요.` })); }
   b.disabled = false;
 }
@@ -1494,13 +1520,13 @@ function start() {
     $('mark').innerHTML = `<svg viewBox="0 0 ${x} ${S * 1.1}"><path d="${d}" fill="#fff"/></svg>`;
   }
   const now = new Date(); if (now.getFullYear() === YEAR) cur = now.getMonth() + 1;
-  $('months').append(...TABS.map(m => { const b = el('button', { type: 'button', textContent: TAB_NAME[m] || m, onclick: () => { cur = m; $('pdfOut').replaceChildren(); draw(); } }); if (!TAB_NAME[m]) b.setAttribute('aria-label', `${m}월`); return b; }));
+  $('months').append(...TABS.map(m => { const b = el('button', { type: 'button', textContent: TAB_NAME[m] || (early(m) ? '' : m), onclick: () => { cur = m; $('pdfOut').replaceChildren(); draw(); } }); if (!TAB_NAME[m]) b.setAttribute('aria-label', nameOf(m)); if (early(m)) b.append(el('small', { textContent: `${yearOf(m) % 100}년` }), `${monOf(m)}월`); return b; }));
   $('icsOpen').onclick = () => $('icsFile').click(); $('icsFile').onchange = () => { const f = $('icsFile').files[0]; $('icsFile').value = ''; if (f) openCalendar(f); }; $('icsAdd').onclick = () => { addFound(); $('aiText').value = ''; };
   $('aiRead').onclick = readPasted; $('aiCopy').onclick = async () => { $('aiOut').textContent = await copyText($('aiAsk').textContent) ? '복사했습니다. AI 대화 칸에 붙여 넣으세요.' : '복사하지 못했습니다. 위 글을 길게 눌러 직접 복사하세요.'; };
   const tick = v => { found.forEach(r => { if (!r.box.disabled) r.box.checked = v; }); countFound(); }; $('icsAll').onclick = () => tick(true); $('icsNone').onclick = () => tick(false);
   $('fNone').onclick = () => { st.faith.kind = 'none'; change(); }; $('fChrist').onclick = () => { st.faith.kind = 'christ'; change(); };
   $('fAll').onclick = () => { st.faith.pick = CHURCH.map(c => c[0]); change(); }; $('fZero').onclick = () => { st.faith.pick = []; change(); };
-  $('addTerms').onchange = () => { addTerms = $('addTerms').checked; pdfText(); }; $('addFaith').onchange = () => { addFaith = $('addFaith').checked; pdfText(); };
+  $('addTerms').onchange = () => { addTerms = $('addTerms').checked; pdfText(); }; $('addFaith').onchange = () => { addFaith = $('addFaith').checked; pdfText(); }; $('addBefore').onchange = () => { addBefore = $('addBefore').checked; pdfText(); };
   $('sizes').append(...Object.keys(PRESET).map(k => { const b = el('button', { type: 'button', textContent: PRESET[k].label, onclick: () => { const { w, h, bleed, spring } = PRESET[k]; st.size = { preset: k, w, h, bleed, spring }; sizeFields(); change(); } }); b.dataset.k = k; return b; }));
   for (let i = 1; i <= 12; i++) $('lM').append(el('option', { value: i, textContent: `${i}월` }));
   for (let i = 1; i <= 30; i++) $('lD').append(el('option', { value: i, textContent: `${i}일` }));
@@ -1513,7 +1539,7 @@ function start() {
   };
   $('dForm').onsubmit = ev => {
     ev.preventDefault(); const s = clean($('dText').value); if (refuse($('dHint'), s)) return $('dText').focus();
-    st.entries.push({ text: s, kind, md: dlgKey }); $('dText').value = ''; change(); $('dlg').close();
+    st.entries.push({ text: s, kind, md: kind === 'birth' ? dlgKey.slice(-5) : dlgKey }); $('dText').value = ''; change(); $('dlg').close();
   };
   $('kE').onclick = () => setKind('event'); $('kB').onclick = () => setKind('birth');
   $('dClose').onclick = () => $('dlg').close(); $('dlg').onclose = () => { dlgKey = ''; }; $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
