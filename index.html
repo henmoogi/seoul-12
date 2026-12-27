@@ -1541,7 +1541,16 @@ function spots(pc) {
   if (name) add(name.x0 - 2 * M.u, name.y0 - 2.5 * M.u, name.x1 - name.x0 + 4 * M.u, name.y1 - name.y0 + 5 * M.u, '달력 이름 바꾸기', 'pen', 'by', () => setStep(3, 'name'));
   return out;
 }
-const small = p => hasPic(p) ? (picOf(st, p) || {}).thumb : '';
+// the two pages without a picture get a small one from what stands on them: the four seasons under the sun's path, and the church purple. The shape of a month's thumb
+const PAGE_PIC = (() => {
+  const pic = s => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="264" height="147" viewBox="0 0 88 49">${s}</svg>`), y = t => (24.5 - 14 * Math.sin(t * Math.PI / 2)).toFixed(1);
+  let way = ''; for (let i = -5; i <= 35; i++) way += (way ? 'L' : 'M') + (11 + 2.2 * i).toFixed(1) + ' ' + y(i / 10);
+  return {
+    [TERM_PAGE]: pic(SEASON.map((q, i) => `<path fill="${blend(q[1], q[2], .28)}" d="M${22 * i} 0h23v49h-23z"/>`).join('') + `<path d="${way}" fill="none" stroke="#fff" stroke-width="3"/>` + [0, 1, 2, 3].map(i => `<circle cx="${11 + 22 * i}" cy="${y(i)}" r="6.5" fill="#D43D2A"/>`).join('')),
+    [FAITH_PAGE]: pic(`<path fill="${FAITH}" d="M0 0h88v49H0z"/><path fill="#fff" d="M40.8 5.5h6.4v10h9v6.4h-9v21.6h-6.4v-21.6h-9v-6.4h9z"/>`),
+  };
+})();
+const small = p => hasPic(p) ? (picOf(st, p) || {}).thumb : PAGE_PIC[p];
 function monthsRow() {
   const L = pagesNow(), key = L.map(p => p + ((hasPic(p) && picOf(st, p) || {}).id || '') + ((hasPic(p) && picOf(st, p) || {}).rev || '')).join(), nav = $('months');
   if (key !== monthKey) {
